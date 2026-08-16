@@ -1,0 +1,31 @@
+{
+  "name": "pi-agentic-hybrid-rag-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "build": "corepack pnpm --filter @pi-rag/control-plane build && corepack pnpm --filter @pi-rag/web build",
+    "health": "corepack pnpm --filter @pi-rag/control-plane health",
+    "lint": "eslint . && node scripts/check-workspace-boundaries.mjs",
+    "test": "tsx --test packages/contracts/test/contracts.test.ts apps/control-plane/test/app.test.ts apps/control-plane/test/config.test.ts apps/control-plane/test/evaluation.test.ts apps/control-plane/test/knowledge-vfs.test.ts apps/control-plane/test/logging.test.ts apps/control-plane/test/audit.test.ts apps/control-plane/test/rate-limit.test.ts apps/control-plane/test/pi-runtime.test.ts tests/node/workspace-boundaries.test.mjs",
+    "test:knowledge-api:integration": "tsx apps/control-plane/src/knowledge-api-integration-check.ts",
+    "test:document-delivery:integration": "tsx apps/control-plane/src/document-delivery-integration-check.ts",
+    "test:knowledge-vfs:integration": "tsx apps/control-plane/src/knowledge-vfs-integration-check.ts",
+    "typecheck": "corepack pnpm -r --if-present typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.0",
+    "globals": "^16.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.46.0"
+  }
+}

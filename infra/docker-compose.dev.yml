@@ -1,0 +1,128 @@
+name: pi-rag-dev
+
+services:
+  postgres:
+    image: apache/age:release_PG18_1.7.0
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pi_rag}
+      POSTGRES_USER: ${POSTGRES_USER:-pi_rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pi_rag_dev_only}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    tmpfs:
+      - /var/lib/postgresql:rw,exec,mode=1777,size=512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    mem_limit: 512m
+    cpus: 1.0
+    restart: "no"
+
+  opensearch:
+    image: opensearchproject/opensearch:3.7.0
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+    ports:
+      - "127.0.0.1:${OPENSEARCH_PORT:-19200}:9200"
+    tmpfs:
+      - /usr/share/opensearch/data:rw,exec,uid=1000,gid=1000,mode=0770,size=512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:9200/_cluster/health?wait_for_status=yellow >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    mem_limit: 2g
+    cpus: 1.0
+    restart: "no"
+
+  object-storage:
+    image: chrislusf/seaweedfs:4.29
+    command: ["mini", "-dir=/data"]
+    environment:
+      S3_BUCKET: ${OBJECT_STORAGE_BUCKET:-pi-rag-documents}
+    ports:
+      - "127.0.0.1:${OBJECT_STORAGE_PORT:-18333}:8333"
+    tmpfs:
+      - /data:rw,exec,mode=1777,size=256m
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --spider http://localhost:8333/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+    mem_limit: 512m
+    cpus: 1.0
+    restart: "no"
+
+  migrate:
+    profiles: ["tools"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.migrations
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pi_rag}:${POSTGRES_PASSWORD:-pi_rag_dev_only}@postgres:5432/${POSTGRES_DB:-pi_rag}
+      PI_RAG_MIGRATION_SCOPE: integration
+      PI_RAG_INTEGRATION_DB_HOST: postgres
+      PI_RAG_INTEGRATION_DB_NAME: ${POSTGRES_DB:-pi_rag}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  python-tool:
+    profiles: ["tools"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.migrations
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-pi_rag}:${POSTGRES_PASSWORD:-pi_rag_dev_only}@postgres:5432/${POSTGRES_DB:-pi_rag}
+      PYTHONPATH: /workspace/src
+      OBJECT_STORAGE_ENDPOINT: http://object-storage:8333
+      OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:-pi_rag_dev}
+      OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:-pi_rag_dev_only}
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-pi-rag-documents}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      object-storage:
+        condition: service_healthy
+    entrypoint: ["uv", "run", "--no-sync"]
+    restart: "no"
+
+  delivery-api:
+    profiles: ["tools"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.migrations
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-pi_rag}:${POSTGRES_PASSWORD:-pi_rag_dev_only}@postgres:5432/${POSTGRES_DB:-pi_rag}
+      PYTHONPATH: /workspace/src
+      OPENSEARCH_URL: http://opensearch:9200
+      OBJECT_STORAGE_ENDPOINT: http://object-storage:8333
+      OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:-pi_rag_dev}
+      OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:-pi_rag_dev_only}
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-pi-rag-documents}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-pi_rag_internal_dev_only}
+    ports:
+      - "127.0.0.1:${INTERNAL_DELIVERY_PORT:-18080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
+      object-storage:
+        condition: service_healthy
+    entrypoint: ["uv", "run", "--no-sync", "uvicorn"]
+    command: ["pi_rag.delivery_api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8080"]
+    mem_limit: 1g
+    cpus: 1.0
+    restart: "no"

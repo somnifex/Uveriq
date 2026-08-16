@@ -1,0 +1,24 @@
+{
+  "name": "@pi-rag/control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "health": "tsx src/verify-health.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "0.83.0",
+    "@earendil-works/pi-ai": "0.83.0",
+    "@fastify/multipart": "^10.1.1",
+    "@pi-rag/contracts": "workspace:*",
+    "dotenv": "^17.0.0",
+    "fastify": "^5.8.0",
+    "pg": "^8.16.0",
+    "typebox": "1.0.66",
+    "zod": "^4.0.0"
+  }
+}

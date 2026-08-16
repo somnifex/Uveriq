@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "name": "citation-baseline",
+  "cases": [
+    {
+      "id": "retention-source",
+      "query": "canonical originals",
+      "route": "fast",
+      "expected_titles": ["Retention Policy"],
+      "required_quote_terms": ["canonical", "originals", "citation"],
+      "minimum_document_recall": 1,
+      "minimum_citation_coverage": 1,
+      "minimum_citation_correctness": 1,
+      "maximum_latency_ms": 2000,
+      "maximum_tool_calls": 4
+    },
+    {
+      "id": "natural-language-paraphrase",
+      "query": "what must remain available for every citation",
+      "route": "fast",
+      "expected_titles": ["Retention Policy"],
+      "required_quote_terms": ["canonical", "originals"],
+      "minimum_document_recall": 1,
+      "minimum_citation_coverage": 1,
+      "minimum_citation_correctness": 1,
+      "maximum_latency_ms": 2000,
+      "maximum_tool_calls": 4
+    },
+    {
+      "id": "no-answer-out-of-domain",
+      "query": "quantum chromodynamics lattice gauge theory",
+      "route": "fast",
+      "expected_titles": [],
+      "required_quote_terms": [],
+      "minimum_document_recall": 1,
+      "minimum_citation_coverage": 1,
+      "minimum_citation_correctness": 1,
+      "maximum_latency_ms": 2000,
+      "maximum_tool_calls": 4,
+      "expected_no_results": true
+    },
+    {
+      "id": "cross-tenant-isolation",
+      "query": "canonical originals",
+      "route": "fast",
+      "expected_titles": [],
+      "required_quote_terms": [],
+      "minimum_document_recall": 1,
+      "minimum_citation_coverage": 1,
+      "minimum_citation_correctness": 1,
+      "maximum_latency_ms": 2000,
+      "maximum_tool_calls": 4,
+      "forbidden_titles": ["Retention Policy"],
+      "expected_no_results": true
+    }
+  ]
+}

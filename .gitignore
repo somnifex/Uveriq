@@ -1,0 +1,36 @@
+# Local secrets and environments
+.env
+.env.*
+.codex
+.claude
+!.env.example
+.venv/
+
+# Project-local runtime state
+.runtime/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Node
+node_modules/
+.pnpm-store/
+coverage/
+.next/
+*.tsbuildinfo
+
+# Editors and OS
+.idea/
+.history/
+.vscode/
+.DS_Store
+Thumbs.db

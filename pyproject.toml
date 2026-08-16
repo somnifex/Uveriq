@@ -1,0 +1,27 @@
+[project]
+name = "pi-agentic-hybrid-rag-platform"
+version = "0.1.0"
+description = "Pi Agentic Hybrid RAG Platform"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.16,<2",
+    "boto3>=1.40,<2",
+    "docling-slim[convert-core,format-docx,format-html,format-pdf,format-pptx]>=2.120,<3",
+    "fastapi>=0.141.1",
+    "psycopg[binary]>=3.2,<4",
+    "sqlalchemy>=2.0,<3",
+    "uvicorn>=0.52.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.uv]
+package = false
