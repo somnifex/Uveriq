@@ -1,4 +1,4 @@
-# Pi Agentic Hybrid RAG Platform Implementation Audit Report
+# Uveriq Implementation Audit Report
 
 审计日期：2026-08-15  
 审计范围：当前仓库的代码、数据库迁移、API、前端、测试、Docker 开发环境与本地依赖清单  
@@ -27,7 +27,7 @@
 
 该链路通过了项目单元测试、构建、Docker 集成测试及端到端测试。核心领域对象、原文件留存、规范化知识、派生索引、证据与引用之间的分层总体正确。
 
-但是，平台尚不能被认定为“全量实现的 Pi Agentic Hybrid RAG Platform”：
+但是，平台尚不能被认定为“全量实现的 Uveriq”：
 
 - 当前交付链路只建立 BM25 索引，没有生成真实向量，也没有接入真实 rerank。
 - AUTO/DEEP 会运行 Pi，但最终仍返回预先取得的 FAST 结果；Pi 的新发现没有决定公开响应。
@@ -68,7 +68,7 @@
 
 - `apps/control-plane`：公开 API、认证、Pi 运行时、搜索组装。
 - `apps/web`：Next.js 用户界面与 API 代理。
-- `src/pi_rag`：ingestion、canonicalization、chunking、BM25、vector、graph、VFS、evidence、delivery。
+- `src/uveriq`：ingestion、canonicalization、chunking、BM25、vector、graph、VFS、evidence、delivery。
 - `packages/contracts`：公开与内部契约。
 - `migrations/versions`：数据库实体、约束、索引和投影表。
 - `infra/docker-compose.dev.yml`：PostgreSQL/AGE、OpenSearch、SeaweedFS 运行环境。
@@ -154,7 +154,7 @@ Existing but not connected to the product mainline:
 7. canonical spans 物化为 Evidence。
 8. 文档状态变为 ready。
 
-证据：`src/pi_rag/delivery.py:166` 至 `src/pi_rag/delivery.py:186`；硬编码 profile 位于 `src/pi_rag/delivery.py:174`。
+证据：`src/uveriq/delivery.py:166` 至 `src/uveriq/delivery.py:186`；硬编码 profile 位于 `src/uveriq/delivery.py:174`。
 
 ### 3.3 查询链路
 
@@ -198,7 +198,7 @@ Raw Source → Canonical Knowledge → Rebuildable Derived Indexes
 | Raw SourceFile 保留与校验 | IMPLEMENTED_AND_VERIFIED | 对象存储 checksum、租户/KB 路径与下载验证通过 |
 | CanonicalDocument / DocumentNode | IMPLEMENTED_AND_VERIFIED | `0002`、canonicalization/Docling integration PASS |
 | ChunkProjection / Chunk / spans | IMPLEMENTED_AND_VERIFIED | `0003`、三种 chunker integration PASS |
-| Evidence 与 Chunk 分离 | IMPLEMENTED_AND_VERIFIED | `0003`、`src/pi_rag/evidence_postgres.py` |
+| Evidence 与 Chunk 分离 | IMPLEMENTED_AND_VERIFIED | `0003`、`src/uveriq/evidence_postgres.py` |
 | Citation 独立持久化实体 | NOT_IMPLEMENTED | Citation 仅为响应对象；无 citation table |
 | Entity / Relationship + evidence linkage | IMPLEMENTED_AND_VERIFIED | `0009`、AGE integration PASS |
 | Active/published DocumentVersion | NOT_IMPLEMENTED | 无明确 active version/publish pointer；ready 历史版本均可被查到 |
@@ -358,7 +358,7 @@ Raw Source → Canonical Knowledge → Rebuildable Derived Indexes
 
 - **Problem**：OpenSearch 查询只按 tenant、KB、kind 过滤；不按 active document version 或 published index generation 过滤。候选随后只按 `document_id` 聚合，Evidence assembler 也只校验 `document_id`。
 - **Impact**：旧内容可能继续命中；一个结果可以声明 v1，却包含 v1/v2 的 citations 和 source files。用户无法确定回答依据的版本，破坏 evidence/citation 可追溯性。
-- **Evidence**：`src/pi_rag/opensearch_bm25.py:148`；`src/pi_rag/retrieval.py:102`；`src/pi_rag/evidence.py:95`；补充 E2E 已复现。
+- **Evidence**：`src/uveriq/opensearch_bm25.py:148`；`src/uveriq/retrieval.py:102`；`src/uveriq/evidence.py:95`；补充 E2E 已复现。
 - **Recommended fix**：增加明确的 active/published `DocumentVersion` 与 generation pointer；索引发布采用原子 alias/pointer；查询强制限定 published generation/version；聚合键改为 `(document_id, document_version_id)`；assembler 拒绝跨版本 evidence；为替换、回滚、重建建立测试。
 - **Scope**：L。
 - **Dependencies**：数据库迁移、BM25/vector/graph generation 语义、SearchResult contract 决策。
@@ -367,7 +367,7 @@ Raw Source → Canonical Knowledge → Rebuildable Derived Indexes
 
 - **Problem**：主 ingestion 不生成 embedding，主 search 不调用 vector/RRF/rerank，仓库没有真实 provider adapter；集成测试使用 deterministic fake。
 - **Impact**：产品实际是 BM25 RAG，不能兑现 Hybrid RAG 的语义检索和 rerank 能力。
-- **Evidence**：`src/pi_rag/delivery.py:166-186`；`src/pi_rag/vector_retrieval.py`；`src/pi_rag/vector_integration_check.py`。
+- **Evidence**：`src/uveriq/delivery.py:166-186`；`src/uveriq/vector_retrieval.py`；`src/uveriq/vector_integration_check.py`。
 - **Recommended fix**：实现集中式 HTTP Embedding/Rerank adapters；在 projection/index jobs 中按 content/model/version 生成 embedding；统一 BM25/vector candidate schema；RRF 后可选 bounded rerank；按 provider 健康与 index readiness 返回真实 capabilities。
 - **Scope**：L。
 - **Dependencies**：P0-1、model registry 最小字段、真实模型测试凭据。
@@ -394,7 +394,7 @@ Raw Source → Canonical Knowledge → Rebuildable Derived Indexes
 
 - **Problem**：上传请求中同步完成保存、解析、分块、BM25；profile 固定为 structure-aware/320；没有按阶段 worker jobs、自动 retry 或多索引 readiness。
 - **Impact**：大文件容易超时/占内存；无法平滑重建 vector/graph；profile 变更不可运营。
-- **Evidence**：`src/pi_rag/delivery.py:166-186`；`apps/control-plane/src/app.ts` multipart buffering。
+- **Evidence**：`src/uveriq/delivery.py:166-186`；`apps/control-plane/src/app.ts` multipart buffering。
 - **Recommended fix**：保留现有 stage service，拆成 source-retain、canonicalize、project、lexical、embedding、graph、publish jobs；每阶段幂等；增加 progress、input hash、attempt、retry policy 与 manifest；上传返回 job。
 - **Scope**：XL。
 - **Dependencies**：P0-1 的 publication model、profile routing。
@@ -403,7 +403,7 @@ Raw Source → Canonical Knowledge → Rebuildable Derived Indexes
 
 - **Problem**：图存储/遍历可运行，但实体/关系断言只由测试直接构造；没有 mention、alias、merge、extractor 或 delivery wiring。
 - **Impact**：新上传文档不会产生图，GraphRAG 对真实用户不可用。
-- **Evidence**：`src/pi_rag/graph.py`、`src/pi_rag/graph_integration_check.py`、migration `0009`。
+- **Evidence**：`src/uveriq/graph.py`、`src/uveriq/graph_integration_check.py`、migration `0009`。
 - **Recommended fix**：先实现 evidence-bound extraction schema 和 deterministic persistence；增加 EntityMention/Alias；采用保守 resolution 和人工可追踪 merge；再将 graph generation 接入 publish manifest。社区摘要应继续作为后续能力，不能冒充原始证据。
 - **Scope**：XL。
 - **Dependencies**：真实 LLM provider、P0-1、P1-4。
@@ -421,7 +421,7 @@ Raw Source → Canonical Knowledge → Rebuildable Derived Indexes
 
 - **Problem**：citation quote 在 canonical 文本中可精确验证，但不保证是原始 Markdown/PDF bytes 的连续子串；UI 只下载文件，没有页/节点/bbox 高亮。
 - **Impact**：用户能取得原文件，但不能稳定跳转到支持证据的位置。
-- **Evidence**：`src/pi_rag/evidence_postgres.py`；`apps/web/app/page.tsx` source action。
+- **Evidence**：`src/uveriq/evidence_postgres.py`；`apps/web/app/page.tsx` source action。
 - **Recommended fix**：明确 Citation 的 canonical quote 与 raw-source locator 两层契约；格式支持时提供 page/bbox/line；实现 source preview adapter 和定位 UI；无法精确定位时显式标记 locator quality。
 - **Scope**：L。
 - **Dependencies**：各 parser provenance 质量、P0-1。
@@ -448,7 +448,7 @@ Raw Source → Canonical Knowledge → Rebuildable Derived Indexes
 
 - **Problem**：evidence、preview、vector cache、graph persistence 存在逐条查询；文件完整缓冲；embedding/bulk 请求边界较粗；列表无完整分页。
 - **Impact**：大文档、大 KB 或并发上传时延迟、内存和 DB 压力不可控。
-- **Evidence**：`src/pi_rag/evidence_postgres.py`、`src/pi_rag/vector_postgres.py`、`apps/control-plane/src/app.ts`。
+- **Evidence**：`src/uveriq/evidence_postgres.py`、`src/uveriq/vector_postgres.py`、`apps/control-plane/src/app.ts`。
 - **Recommended fix**：批量 SQL、server-side cursor/分页、streaming upload、chunked bulk、embedding batch ceiling、connection pool/statement timeout；用基准测试设定阈值。
 - **Scope**：L。
 - **Dependencies**：P1-4 pipeline，容量目标。
@@ -457,7 +457,7 @@ Raw Source → Canonical Knowledge → Rebuildable Derived Indexes
 
 - **Problem**：虽然 profile/version/hash 表存在，但没有 KB default、document override、auto policy、outdated projection 检测或 reindex API/UI。
 - **Impact**：无法根据文档类型使用 table/FAQ/code 等策略，也无法安全升级 chunking。
-- **Evidence**：`src/pi_rag/delivery.py:174`；`src/pi_rag/chunking.py`。
+- **Evidence**：`src/uveriq/delivery.py:174`；`src/uveriq/chunking.py`。
 - **Recommended fix**：实现 profile registry/router；先支持 fixed/structure/parent-child；增加 preview stats、dry run、rebuild generation 和原子 publish；其他策略按真实需求增量加入。
 - **Scope**：L。
 - **Dependencies**：P0-1、P1-4。

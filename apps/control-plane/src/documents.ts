@@ -2,7 +2,7 @@ import type {
   DocumentItem,
   DocumentListResponse,
   IngestionJobItem,
-} from "@pi-rag/contracts";
+} from "@uveriq/contracts";
 
 export interface UploadDocumentInput {
   readonly externalKey: string;

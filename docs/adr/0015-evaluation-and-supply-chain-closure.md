@@ -41,5 +41,5 @@ This phase does not call real model services. The live-model gate stays explicit
 ## Validation
 
 - Deterministic unit tests cover: the expanded `EvaluationCase` no-answer/isolation fields, the license gate (forbidden vs review-only outcomes), and model registry type construction.
-- The expanded golden dataset runs through `scripts/test-document-delivery.ps1` (Docker `pi-rag-dev`, cleaned up).
+- The expanded golden dataset runs through `scripts/test-document-delivery.ps1` (Docker `uveriq-dev`, cleaned up).
 - `uv run --frozen pytest`, `scripts/pnpm.ps1` lint/typecheck/test/build, and `scripts/verify-project.ps1` pass; `scripts/test-live-providers.ps1` is not run.

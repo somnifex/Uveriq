@@ -12,7 +12,7 @@ test("frontend boundary rejects control-plane imports", async () => {
   try {
     await writeFile(
       path.join(fixtureRoot, "page.ts"),
-      'import { config } from "@pi-rag/control-plane/server-config";\nvoid config;\n',
+      'import { config } from "@uveriq/control-plane/server-config";\nvoid config;\n',
       "utf8",
     );
     const result = spawnSync(
@@ -45,6 +45,6 @@ test("supply-chain gate scripts exist and the license gate is wired", async () =
   const repoRoot = path.resolve(".");
   const generateSbom = await readFile(path.join(repoRoot, "scripts/generate-sbom.ps1"), "utf8");
   const checkLicenses = await readFile(path.join(repoRoot, "scripts/check-licenses.ps1"), "utf8");
-  assert.match(generateSbom, /pi_rag\.supply_chain_check/);
+  assert.match(generateSbom, /uveriq\.supply_chain_check/);
   assert.match(checkLicenses, /generate-sbom\.ps1/);
 });

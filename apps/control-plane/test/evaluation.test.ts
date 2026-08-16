@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { SearchResponse } from "@pi-rag/contracts";
+import type { SearchResponse } from "@uveriq/contracts";
 
 import { evaluateDataset, type EvaluationDataset } from "../src/evaluation.js";
 

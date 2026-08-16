@@ -10,7 +10,7 @@ The development stack is used only for tests and does not require data persisten
 
 ## Decision
 
-- Keep the pinned images and `pi-rag-dev` project boundary from ADR-0001.
+- Keep the pinned images and `uveriq-dev` project boundary from ADR-0001.
 - Store PostgreSQL, OpenSearch, and SeaweedFS data in explicit container `tmpfs` mounts.
 - Create no Docker named volumes and discard all service data on scoped `down`.
 - Keep generated test artifacts, caches, and logs that must outlive a container under repository `.runtime/`.
@@ -21,4 +21,4 @@ Each infrastructure start is clean and migrations, indexes, and buckets must be 
 
 ## Validation
 
-Validate the Compose model, confirm all three services become healthy, verify no project volume exists, run scoped `down`, and confirm no `pi-rag-dev` container or volume remains.
+Validate the Compose model, confirm all three services become healthy, verify no project volume exists, run scoped `down`, and confirm no `uveriq-dev` container or volume remains.

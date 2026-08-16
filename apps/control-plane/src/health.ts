@@ -2,7 +2,7 @@ import type {
   HealthDependencyName,
   HealthFailureCode,
   PlatformHealthResponse,
-} from "@pi-rag/contracts";
+} from "@uveriq/contracts";
 import { Client } from "pg";
 
 import type { AppConfig } from "./config.js";

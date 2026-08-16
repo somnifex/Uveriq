@@ -3,7 +3,7 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from pi_rag.ingestion import (
+from uveriq.ingestion import (
     CanonicalDraft,
     CanonicalizationResult,
     CanonicalizationService,
@@ -13,8 +13,8 @@ from pi_rag.ingestion import (
     PlainTextParser,
     UnsupportedMediaTypeError,
 )
-from pi_rag.ingestion.canonicalization import SourceForCanonicalization
-from pi_rag.storage import ImmutableObjectConflictError
+from uveriq.ingestion.canonicalization import SourceForCanonicalization
+from uveriq.storage import ImmutableObjectConflictError
 
 
 def test_plain_text_parser_preserves_paragraph_line_ranges() -> None:

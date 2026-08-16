@@ -1,4 +1,4 @@
-import type { SearchResponse } from "@pi-rag/contracts";
+import type { SearchResponse } from "@uveriq/contracts";
 
 export interface EvaluationCase {
   readonly id: string;

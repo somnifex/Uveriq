@@ -3,9 +3,9 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from pi_rag.providers import EmbeddingResult, RerankResult
-from pi_rag.retrieval import DocumentCandidate, IndexDocument
-from pi_rag.vector_retrieval import (
+from uveriq.providers import EmbeddingResult, RerankResult
+from uveriq.retrieval import DocumentCandidate, IndexDocument
+from uveriq.vector_retrieval import (
     EmbeddingIdentity,
     HybridSearchService,
     VectorIndexService,

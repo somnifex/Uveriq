@@ -31,5 +31,5 @@ if ($missing.Count -gt 0) {
     exit 0
 }
 
-& uv run --frozen python -m pi_rag.live_provider_check
+& uv run --frozen python -m uveriq.live_provider_check
 exit $LASTEXITCODE

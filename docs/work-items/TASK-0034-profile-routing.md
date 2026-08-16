@@ -21,6 +21,6 @@ Remove the hardcoded `default-structure` profile from delivery and introduce a r
 
 ## Result
 
-- Implemented: `ProfileRouter` protocol and `DefaultProfileRouter` in `src/pi_rag/profiles.py`; `DeliveryCoordinator` accepts an optional `profile_router` and falls back to the prior spec when absent; `build_runtime` injects `DefaultProfileRouter`.
+- Implemented: `ProfileRouter` protocol and `DefaultProfileRouter` in `src/uveriq/profiles.py`; `DeliveryCoordinator` accepts an optional `profile_router` and falls back to the prior spec when absent; `build_runtime` injects `DefaultProfileRouter`.
 - Commands run and outcomes: Python suite green (`uv run --frozen pytest`); delivery unit tests pass.
 - Remaining issues: asynchronous stage jobs, per-stage manifest/readiness columns, and KB default / document override persistence remain deferred per ADR-0008 ("later worker extraction").

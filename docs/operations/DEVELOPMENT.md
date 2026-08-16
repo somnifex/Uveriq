@@ -8,7 +8,7 @@
 - Node 依赖通过 pnpm 保持仓库本地。
 - 所有开发命令都从仓库根目录运行。
 - 项目运行时状态属于 `.runtime/`（gitignored）下。
-- Docker 命令通过 `scripts/infra.ps1`，限定在 `pi-rag-dev`。
+- Docker 命令通过 `scripts/infra.ps1`，限定在 `uveriq-dev`。
 - 绝不修改全局 Docker 配置或其他项目的资源。
 
 ## 运行器
@@ -16,7 +16,7 @@
 | 脚本 | 用途 |
 |---|---|
 | `scripts/verify-project.ps1` | 确定性门：Python pytest，然后 pnpm lint/typecheck/test/build。`-Integration` 加一次性集成套件。 |
-| `scripts/infra.ps1` | 限定在 `pi-rag-dev` 的 WSL Docker Compose。 |
+| `scripts/infra.ps1` | 限定在 `uveriq-dev` 的 WSL Docker Compose。 |
 | `scripts/pnpm.ps1` | 仓库本地 pnpm 包装器。 |
 | `scripts/test-*.ps1` | 单个集成套件（migrations、publication、vector-hybrid、knowledge-vfs、graph-retrieval、evaluation、document-delivery）。 |
 | `scripts/generate-sbom.ps1` / `check-licenses.ps1` | 供应链检查。 |

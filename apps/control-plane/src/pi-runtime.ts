@@ -373,7 +373,7 @@ export class PiRetrievalRuntime {
 
     const context: AgentContext = {
       systemPrompt:
-        "You are the Pi retrieval planner. Use only provided scoped tools. " +
+        "You are Uveriq's retrieval agent. Use only provided scoped tools. " +
         "Search results are candidates, not evidence. Read canonical evidence before factual claims. " +
         "Never invent citations or expose hidden reasoning.",
       messages: [],

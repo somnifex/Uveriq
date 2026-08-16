@@ -23,6 +23,6 @@ Give every citation an honest raw-source locator so readers can jump to the supp
 
 ## Result
 
-- Implemented: ADR-0013; `CitationLocator` and `locator_from_location` in `src/pi_rag/domain/search.py`; `MaterializedEvidence.locator` in `src/pi_rag/evidence.py`; locator propagation in `src/pi_rag/evidence_postgres.py`; TS `CitationLocator`/`Citation.locator` in `packages/contracts/src/index.ts`; UI `locatorLabel` in `apps/web/app/page.tsx`.
+- Implemented: ADR-0013; `CitationLocator` and `locator_from_location` in `src/uveriq/domain/search.py`; `MaterializedEvidence.locator` in `src/uveriq/evidence.py`; locator propagation in `src/uveriq/evidence_postgres.py`; TS `CitationLocator`/`Citation.locator` in `packages/contracts/src/index.ts`; UI `locatorLabel` in `apps/web/app/page.tsx`.
 - Commands run and outcomes: Python 150 passed; Node 49 passed; lint, typecheck, and `scripts/test-document-delivery.ps1` passed.
 - Remaining issues: page/bbox rendering and a server-side source preview/range endpoint remain deferred (requires a rendering adapter per format).

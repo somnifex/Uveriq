@@ -4,9 +4,9 @@ from datetime import UTC, datetime
 from types import SimpleNamespace
 from uuid import UUID
 
-from pi_rag.delivery import DeliveryCoordinator, DeliveryDocument, SourceDownload
-from pi_rag.domain import ChunkingStrategy
-from pi_rag.ingestion import (
+from uveriq.delivery import DeliveryCoordinator, DeliveryDocument, SourceDownload
+from uveriq.domain import ChunkingStrategy
+from uveriq.ingestion import (
     CanonicalizationResult,
     IngestionJob,
     InvalidSourceContentError,
@@ -14,8 +14,8 @@ from pi_rag.ingestion import (
     RetainSourceCommand,
     RetainedSource,
 )
-from pi_rag.chunking import ProjectionResult
-from pi_rag.profiles import ProfileResult, ProfileSpec
+from uveriq.chunking import ProjectionResult
+from uveriq.profiles import ProfileResult, ProfileSpec
 
 
 TENANT = UUID("10000000-0000-4000-8000-000000000001")
@@ -264,7 +264,7 @@ class RecordingGraphIndexer:
 
 def test_delivery_invokes_graph_indexer_after_projection_when_configured() -> None:
     repository = FakeRepository()
-    from pi_rag.delivery_graph import GraphIndexResult
+    from uveriq.delivery_graph import GraphIndexResult
 
     graph_indexer = RecordingGraphIndexer(result=GraphIndexResult(None, "no_evidence"))
     service = DeliveryCoordinator(
@@ -295,7 +295,7 @@ def test_delivery_invokes_graph_indexer_after_projection_when_configured() -> No
 
 def test_delivery_graph_extraction_failure_does_not_block_publication() -> None:
     repository = FakeRepository()
-    from pi_rag.delivery_graph import GraphIndexResult
+    from uveriq.delivery_graph import GraphIndexResult
 
     graph_indexer = RecordingGraphIndexer(result=GraphIndexResult(None, "extraction_failed"))
     service = DeliveryCoordinator(

@@ -23,6 +23,6 @@ Add the deterministic scaffolding for real knowledge extraction: an extraction c
 
 ## Result
 
-- Implemented: `EntityMention`/`EntityAlias` in `src/pi_rag/graph.py`; `parse_extraction` in `src/pi_rag/graph_extraction.py`; `HttpLLMProvider` in `src/pi_rag/providers/http.py`; migration `0012_entity_mentions_aliases`; mention/alias persistence and alias-aware seed matching in `src/pi_rag/graph_postgres.py`.
+- Implemented: `EntityMention`/`EntityAlias` in `src/uveriq/graph.py`; `parse_extraction` in `src/uveriq/graph_extraction.py`; `HttpLLMProvider` in `src/uveriq/providers/http.py`; migration `0012_entity_mentions_aliases`; mention/alias persistence and alias-aware seed matching in `src/uveriq/graph_postgres.py`.
 - Commands run and outcomes: Python 143 passed; Node 49 passed; lint and typecheck passed; `scripts/test-migrations.ps1` and `scripts/test-graph-retrieval.ps1` passed.
 - Remaining issues: real extraction requires wiring an LLM extractor into delivery and version-scoping `graph_projection_generations` against the publication manifest; resolution/merge is still absent. These remain explicitly deferred.

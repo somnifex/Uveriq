@@ -3,7 +3,7 @@ from uuid import uuid4
 
 import pytest
 
-from pi_rag.domain import (
+from uveriq.domain import (
     Citation,
     CitationLocator,
     SearchMeta,

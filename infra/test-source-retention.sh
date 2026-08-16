@@ -2,7 +2,7 @@
 set -euo pipefail
 
 compose_file="${1:?compose file path is required}"
-project="pi-rag-dev"
+project="uveriq-dev"
 compose=(docker compose --project-name "$project" --file "$compose_file" --profile tools)
 
 cleanup() {
@@ -14,15 +14,15 @@ cleanup
 "${compose[@]}" build migrate python-tool
 "${compose[@]}" up -d --wait postgres object-storage
 "${compose[@]}" run --rm migrate upgrade head
-"${compose[@]}" run --rm python-tool python -m pi_rag.ingestion.integration_check
+"${compose[@]}" run --rm python-tool python -m uveriq.ingestion.integration_check
 
 "${compose[@]}" down --remove-orphans >/dev/null
 if [[ -n "$(docker ps -a --filter "label=com.docker.compose.project=$project" --format '{{.ID}}')" ]]; then
-  echo "pi-rag-dev containers remain after source retention test" >&2
+  echo "uveriq-dev containers remain after source retention test" >&2
   exit 1
 fi
 if [[ -n "$(docker volume ls --filter "label=com.docker.compose.project=$project" --format '{{.Name}}')" ]]; then
-  echo "pi-rag-dev created a named volume during source retention test" >&2
+  echo "uveriq-dev created a named volume during source retention test" >&2
   exit 1
 fi
 

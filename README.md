@@ -1,6 +1,6 @@
-# Pi Agentic 混合 RAG 平台
+# Uveriq
 
-一个由 Pi 驱动的混合 RAG 工作台，摄入异构文档并返回带有可溯源证据引用和原始源文件的搜索结果。它围绕严格的 **原始源（Raw Source）→ 规范知识（Canonical Knowledge）→ 派生投影（Derived Projections）** 模型构建：原始文件被不可变保留，解析为格式中立的规范形式，然后投影为可重建的索引（BM25、向量和证据链接图）。每条搜索结果都解析为经过校验的证据和原始源——凡不能溯源到源文件的内容都不会被引用。
+Uveriq 是一个 Agentic Knowledge Retrieval Platform，摄入异构文档并返回带有可溯源证据引用和原始源文件的搜索结果。它围绕严格的 **原始源（Raw Source）→ 规范知识（Canonical Knowledge）→ 派生投影（Derived Projections）** 模型构建：原始文件被不可变保留，解析为格式中立的规范形式，然后投影为可重建的索引（BM25、向量和证据链接图）。每条搜索结果都解析为经过校验的证据和原始源——凡不能溯源到源文件的内容都不会被引用。
 
 ## 问题
 
@@ -25,7 +25,7 @@
 
 ## 架构一览
 
-Python 内核（`src/pi_rag`）负责摄入和检索；Node 控制平面（`apps/control-plane`，Fastify）负责身份认证、限流、审计和 Pi 路由；Next.js Web 应用（`apps/web`）是浏览器工作台；共享契约位于 `packages/contracts`。PostgreSQL（带 Apache AGE）是规范存储和图后端，OpenSearch 存放 BM25/向量投影，SeaweedFS 是不可变对象存储。参见[架构概览](docs/technical/ARCHITECTURE.md)和[技术白皮书](docs/technical/TECHNICAL_WHITEPAPER.md)。
+Python 内核（`src/uveriq`）负责摄入和检索；Node 控制平面（`apps/control-plane`，Fastify）负责身份认证、限流、审计和 Pi 路由；Next.js Web 应用（`apps/web`）是浏览器工作台；共享契约位于 `packages/contracts`。PostgreSQL（带 Apache AGE）是规范存储和图后端，OpenSearch 存放 BM25/向量投影，SeaweedFS 是不可变对象存储。参见[架构概览](docs/technical/ARCHITECTURE.md)和[技术白皮书](docs/technical/TECHNICAL_WHITEPAPER.md)。
 
 ## 快速开始
 
@@ -39,7 +39,7 @@ Copy-Item .env.example .env          # fill in the required variables
 scripts/infra.ps1 up -d --wait
 scripts/infra.ps1 --profile tools run --rm migrate upgrade head
 
-$env:INTERNAL_SERVICE_TOKEN = "pi_rag_internal_dev_only"
+$env:INTERNAL_SERVICE_TOKEN = "uveriq_internal_dev_only"
 scripts/infra.ps1 --profile tools up -d delivery-api
 ```
 
@@ -48,11 +48,11 @@ scripts/infra.ps1 --profile tools up -d delivery-api
 ```powershell
 # control plane
 $env:INTERNAL_DELIVERY_URL = "http://127.0.0.1:18080"
-$env:INTERNAL_SERVICE_TOKEN = "pi_rag_internal_dev_only"
-scripts/pnpm.ps1 --filter @pi-rag/control-plane dev
+$env:INTERNAL_SERVICE_TOKEN = "uveriq_internal_dev_only"
+scripts/pnpm.ps1 --filter @uveriq/control-plane dev
 
 # web workspace
-scripts/pnpm.ps1 --filter @pi-rag/web dev
+scripts/pnpm.ps1 --filter @uveriq/web dev
 ```
 
 打开 `http://127.0.0.1:3000`，输入你的工作台访问密钥，创建一个知识库，并上传一个文档进行搜索。完整指南在 [docs/getting-started/QUICKSTART.md](docs/getting-started/QUICKSTART.md)。
@@ -79,7 +79,7 @@ scripts/verify-project.ps1              # 确定性：Python + Node 套件、lin
 scripts/verify-project.ps1 -Integration # 增加一次性集成门
 ```
 
-开发服务刻意设计为可丢弃（容器 `tmpfs`，无命名卷）。`scripts/infra.ps1` 限定在 `pi-rag-dev` Compose 边界内，从不触碰其他 Docker 资源。`.env` 被 gitignore 且从不提交。实时提供方检查（`scripts/test-live-providers.ps1`）是显式选择加入的，从不属于默认验证。
+开发服务刻意设计为可丢弃（容器 `tmpfs`，无命名卷）。`scripts/infra.ps1` 限定在 `uveriq-dev` Compose 边界内，从不触碰其他 Docker 资源。`.env` 被 gitignore 且从不提交。实时提供方检查（`scripts/test-live-providers.ps1`）是显式选择加入的，从不属于默认验证。
 
 ## 许可
 

@@ -8,7 +8,7 @@ import type {
   PlatformHealthResponse,
   SearchRequest,
   SearchResponse,
-} from "@pi-rag/contracts";
+} from "@uveriq/contracts";
 
 import {
   canPerform,

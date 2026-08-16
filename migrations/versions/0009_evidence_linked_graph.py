@@ -57,8 +57,8 @@ def upgrade() -> None:
         """
         do $$
         begin
-          if not exists (select 1 from ag_catalog.ag_graph where name = 'pi_rag') then
-            perform ag_catalog.create_graph('pi_rag');
+          if not exists (select 1 from ag_catalog.ag_graph where name = 'uveriq') then
+            perform ag_catalog.create_graph('uveriq');
           end if;
         end
         $$
@@ -197,7 +197,7 @@ def downgrade() -> None:
     op.drop_table("relationships")
     op.drop_table("entities")
     op.execute(
-        "select ag_catalog.drop_graph('pi_rag', true) "
-        "where exists (select 1 from ag_catalog.ag_graph where name = 'pi_rag')"
+        "select ag_catalog.drop_graph('uveriq', true) "
+        "where exists (select 1 from ag_catalog.ag_graph where name = 'uveriq')"
     )
     op.execute("drop extension if exists age")

@@ -15,7 +15,7 @@ Make Pi the retrieval owner for AUTO/DEEP: Pi selects evidence through bounded t
 - `docs/adr/0012-pi-selection-contract.md`
 - `docs/audits/PI_AGENTIC_HYBRID_RAG_IMPLEMENTATION_AUDIT_2026-08-15.md` section P1-2
 - `apps/control-plane/src/pi-runtime.ts`, `agent-search.ts`, `app.ts`
-- `src/pi_rag/evidence.py`, `delivery_api.py`
+- `src/uveriq/evidence.py`, `delivery_api.py`
 
 ## Scope
 

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import type { CreateKnowledgeBaseRequest, KnowledgeBaseItem } from "@pi-rag/contracts";
+import type { CreateKnowledgeBaseRequest, KnowledgeBaseItem } from "@uveriq/contracts";
 import { Pool, type QueryResultRow } from "pg";
 
 import {

@@ -3,7 +3,7 @@ set -euo pipefail
 
 compose_file="${1:?compose file path is required}"
 windows_runner="${2:?Windows health runner path is required}"
-project="pi-rag-dev"
+project="uveriq-dev"
 compose=(docker compose --project-name "$project" --file "$compose_file")
 
 cleanup() {
@@ -17,7 +17,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$windows_runner"
 
 "${compose[@]}" down --remove-orphans >/dev/null
 if [[ -n "$(docker ps -a --filter "label=com.docker.compose.project=$project" --format '{{.ID}}')" ]]; then
-  echo "pi-rag-dev containers remain after platform health test" >&2
+  echo "uveriq-dev containers remain after platform health test" >&2
   exit 1
 fi
 

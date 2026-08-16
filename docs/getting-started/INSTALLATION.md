@@ -5,7 +5,7 @@
 ## 前置要求
 
 - **Python 3.11+**，安装了 [`uv`](https://docs.astral.sh/uv/)。
-- **启用 WSL 2 后端的 Docker Desktop**。PostgreSQL、OpenSearch 和 SeaweedFS 对象存储只在 `pi-rag-dev` Compose 边界内运行。
+- **启用 WSL 2 后端的 Docker Desktop**。PostgreSQL、OpenSearch 和 SeaweedFS 对象存储只在 `uveriq-dev` Compose 边界内运行。
 - **Git**，用于克隆。
 
 ## Windows 说明
@@ -44,7 +44,7 @@ Copy-Item .env.example .env
 scripts/infra.ps1 up -d --wait
 ```
 
-这会在 `pi-rag-dev` 项目下启动可丢弃的存储（带 Apache AGE 的 PostgreSQL、OpenSearch、SeaweedFS），使用容器 `tmpfs`——无命名卷，在限定范围的 `down` 时所有数据被丢弃。
+这会在 `uveriq-dev` 项目下启动可丢弃的存储（带 Apache AGE 的 PostgreSQL、OpenSearch、SeaweedFS），使用容器 `tmpfs`——无命名卷，在限定范围的 `down` 时所有数据被丢弃。
 
 ## 5. 应用迁移
 
@@ -57,7 +57,7 @@ Python 通过 Alembic 拥有 schema。应用 `head` 会运行全部迁移直到�
 ## 6. 启动交付运行时和服务
 
 ```powershell
-$env:INTERNAL_SERVICE_TOKEN = "pi_rag_internal_dev_only"
+$env:INTERNAL_SERVICE_TOKEN = "uveriq_internal_dev_only"
 scripts/infra.ps1 --profile tools up -d delivery-api
 ```
 
@@ -66,11 +66,11 @@ scripts/infra.ps1 --profile tools up -d delivery-api
 ```powershell
 # control plane
 $env:INTERNAL_DELIVERY_URL = "http://127.0.0.1:18080"
-$env:INTERNAL_SERVICE_TOKEN = "pi_rag_internal_dev_only"
-scripts/pnpm.ps1 --filter @pi-rag/control-plane dev
+$env:INTERNAL_SERVICE_TOKEN = "uveriq_internal_dev_only"
+scripts/pnpm.ps1 --filter @uveriq/control-plane dev
 
 # web workspace
-scripts/pnpm.ps1 --filter @pi-rag/web dev
+scripts/pnpm.ps1 --filter @uveriq/web dev
 ```
 
 打开 `http://127.0.0.1:3000`。
@@ -81,7 +81,7 @@ scripts/pnpm.ps1 --filter @pi-rag/web dev
 scripts/verify-project.ps1
 ```
 
-在无需 Docker 或实时模型的情况下通过确定性的 Python 和 Node 套件。加 `-Integration` 标志可运行一次性集成门，它会在每个套件后清理 `pi-rag-dev` 资源：
+在无需 Docker 或实时模型的情况下通过确定性的 Python 和 Node 套件。加 `-Integration` 标志可运行一次性集成门，它会在每个套件后清理 `uveriq-dev` 资源：
 
 ```powershell
 scripts/verify-project.ps1 -Integration
@@ -95,7 +95,7 @@ scripts/verify-project.ps1 -Integration
 scripts/infra.ps1 down
 ```
 
-`infra.ps1` 只限定在 `pi-rag-dev` 项目；它从不触碰其他 Docker 资源。
+`infra.ps1` 只限定在 `uveriq-dev` 项目；它从不触碰其他 Docker 资源。
 
 ## 故障排除
 

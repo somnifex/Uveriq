@@ -1,6 +1,6 @@
 # 基础设施
 
-开发基础设施刻意设计为可丢弃。PostgreSQL、OpenSearch 和对象存储只在项目自有的 `pi-rag-dev` Compose 边界内运行，使用容器 `tmpfs` 且无命名卷。
+开发基础设施刻意设计为可丢弃。PostgreSQL、OpenSearch 和对象存储只在项目自有的 `uveriq-dev` Compose 边界内运行，使用容器 `tmpfs` 且无命名卷。
 
 ## 服务
 
@@ -27,7 +27,7 @@ scripts/infra.ps1 ps                  # 状态
 scripts/infra.ps1 down                # 停止并丢弃可丢弃数据
 ```
 
-`infra.ps1` 驱动 `wsl.exe -- docker compose`，并限定在 `pi-rag-dev` 项目。它从不触碰其他项目的容器、网络、镜像或卷。
+`infra.ps1` 驱动 `wsl.exe -- docker compose`，并限定在 `uveriq-dev` 项目。它从不触碰其他项目的容器、网络、镜像或卷。
 
 ## Schema 迁移
 
@@ -40,7 +40,7 @@ Python 通过 **Alembic** 拥有数据库 schema。迁移文件位于 `migration
 ## 两个运行时
 
 - **控制平面**（`apps/control-plane`，Fastify，端口 3001）—— 经过身份认证的 API 和 Pi 路由。直接读取 `.env`。
-- **内部交付 API**（`src/pi_rag/delivery_api.py`，FastAPI，端口 18080）—— Python 摄入/检索运行时，由控制平面通过已认证的内部端点调用。
+- **内部交付 API**（`src/uveriq/delivery_api.py`，FastAPI，端口 18080）—— Python 摄入/检索运行时，由控制平面通过已认证的内部端点调用。
 
 Web 工作台（Next.js）代理到控制平面。
 

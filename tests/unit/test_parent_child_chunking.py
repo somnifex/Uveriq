@@ -2,14 +2,14 @@ from uuid import uuid4
 
 import pytest
 
-from pi_rag.chunking import (
+from uveriq.chunking import (
     CanonicalNodeInput,
     InvalidChunkingConfigurationError,
     ParentChildChunker,
     ProjectionInput,
     configuration_sha256,
 )
-from pi_rag.domain import ChunkingStrategy
+from uveriq.domain import ChunkingStrategy
 
 
 def make_source(configuration: dict[str, object]) -> ProjectionInput:

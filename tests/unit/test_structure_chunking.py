@@ -1,14 +1,14 @@
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
-from pi_rag.chunking import (
+from uveriq.chunking import (
     CanonicalNodeInput,
     ProjectionInput,
     StructureAwareChunker,
     configuration_sha256,
 )
-from pi_rag.domain import ChunkingStrategy
-from pi_rag.profiles import ProfileResult, ProfileService, ProfileSpec
+from uveriq.domain import ChunkingStrategy
+from uveriq.profiles import ProfileResult, ProfileService, ProfileSpec
 
 TENANT_ID = UUID("10000000-0000-0000-0000-000000000701")
 KNOWLEDGE_BASE_ID = UUID("00000000-0000-0000-0000-000000000701")

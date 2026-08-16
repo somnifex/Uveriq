@@ -8,8 +8,8 @@ $requiredFiles = @(
     ".gitignore",
     ".env.example",
     "README.md",
-    "docs/project/ROADMAP.md",
-    "docs/project/STATUS.md",
+    "docs/development/ROADMAP.md",
+    "docs/development/STATUS.md",
     "docs/work-items/TEMPLATE.md"
 )
 

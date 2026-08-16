@@ -2,7 +2,7 @@ from dataclasses import replace
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
-from pi_rag.ingestion import (
+from uveriq.ingestion import (
     CanonicalizationJobRunner,
     CanonicalizationResult,
     IngestionJob,

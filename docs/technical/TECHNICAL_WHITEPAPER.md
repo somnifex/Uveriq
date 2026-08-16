@@ -1,4 +1,4 @@
-# Pi Agentic 混合 RAG 平台 — 技术白皮书
+# Uveriq — 技术白皮书
 
 *版本 1.0 · 2026-08-16 · 反映 `main` 分支上当前的代码状态。*
 
@@ -6,7 +6,7 @@
 
 ## 1. 执行概览
 
-Pi Agentic 混合 RAG 平台摄入异构文档，并返回带有可溯源证据引用和原始源文件的搜索结果。它围绕严格的关注点分离构建：
+Uveriq 摄入异构文档，并返回带有可溯源证据引用和原始源文件的搜索结果。它围绕严格的关注点分离构建：
 
 - **原始源（Raw Source）** —— 用户上传的原始文件，不可变保留。
 - **规范知识（Canonical Knowledge）** —— 文档版本的一种格式中立解析，形成带溯源的有序节点。
@@ -14,7 +14,7 @@ Pi Agentic 混合 RAG 平台摄入异构文档，并返回带有可溯源证据�
 
 检索界面是一个稳定契约：一次查询产生文档级结果、证据级引用和源文件描述符。搜索有三种路由——FAST、AUTO 和 DEEP。FAST 是确定性混合检索路径。AUTO 和 DEEP 把规划交给外部 Pi 智能体，但该智能体通过有界工具工作，其自由文本永远不会进入公共响应。最终响应总是由确定性组装器根据经校验的证据组装而成。
 
-该平台是一个 monorepo：Python 摄入/检索内核（`src/pi_rag`）、Node 控制平面（`apps/control-plane`）和 Next.js 浏览器工作台（`apps/web`）。开发基础设施刻意设计为可丢弃，通过 WSL Docker Compose 和容器 `tmpfs` 运行。
+该平台是一个 monorepo：Python 摄入/检索内核（`src/uveriq`）、Node 控制平面（`apps/control-plane`）和 Next.js 浏览器工作台（`apps/web`）。开发基础设施刻意设计为可丢弃，通过 WSL Docker Compose 和容器 `tmpfs` 运行。
 
 实现成熟度从稳定（文档摄入、BM25 检索、证据引用、带选择契约的 Pi AUTO/DEEP）到实验性（向量和重排检索、真实 LLM 图抽取、身份/RBAC、持久可观测性）再到延后（异步交付 Worker、社区/全局 GraphRAG）不等。第 19 节给出完整当前状态。
 
@@ -42,7 +42,7 @@ Web UI  ->  控制平面/API  ->  摄入运行时 + 检索运行时
 
 - **Web UI**（`apps/web`）：知识库管理、上传、搜索、结果检查、引用导航、源预览和能力/设置视图。它是 Next.js 客户端，通过 `api/platform/[...path]` 代理调用，把工作台密钥转成授权头。
 - **控制平面**（`apps/control-plane`）：暴露稳定 API 的 Fastify 服务。它负责身份认证和角色门控、限流、审计事件，以及把搜索路由到确定性 FAST 路径或 Pi AUTO/DEEP 路径。
-- **摄入运行时**（`src/pi_rag`）：源保留、解析、规范化、画像、投影和索引。
+- **摄入运行时**（`src/uveriq`）：源保留、解析、规范化、画像、投影和索引。
 - **检索运行时**：查询处理、快速检索、有界慢速检索、融合、重排、证据校验和引用组装。
 - **规范存储**：权威文档、版本、源文件、规范文档、节点、证据区间和溯源。
 - **投影存储**：OpenSearch BM25 和向量索引，外加 Apache AGE 图。
@@ -54,7 +54,7 @@ Web UI  ->  控制平面/API  ->  摄入运行时 + 检索运行时
 - `Document != DocumentVersion != CanonicalDocument != DocumentNode != ChunkProjection != Chunk != Evidence != Citation != SourceFile`。每个都有不同职责。
 - 派生记录包含其算法/模型/配置版本，使投影可复现、可重建。
 - 事实性声明必须解析到规范证据，且该证据必须解析到原始源版本。
-- 提供方调用被隔离在 `EmbeddingProvider`、`RerankProvider`、`LLMProvider` 和 `VisionProvider` 适配器之后（见 `src/pi_rag/providers/contracts.py`）。
+- 提供方调用被隔离在 `EmbeddingProvider`、`RerankProvider`、`LLMProvider` 和 `VisionProvider` 适配器之后（见 `src/uveriq/providers/contracts.py`）。
 
 ## 4. 知识模型
 
@@ -101,7 +101,7 @@ upload
 -> 校验并发布
 ```
 
-`DeliveryCoordinator`（`src/pi_rag/delivery.py`）同步编排这一切。它保留源、确保任务、认领任务，然后运行规范化、画像、投影、词法索引、可选向量索引、发布，最后是可选的图索引。
+`DeliveryCoordinator`（`src/uveriq/delivery.py`）同步编排这一切。它保留源、确保任务、认领任务，然后运行规范化、画像、投影、词法索引、可选向量索引、发布，最后是可选的图索引。
 
 ### 源保留
 
@@ -119,7 +119,7 @@ upload
 
 ### 重试与幂等
 
-任务系统（`src/pi_rag/ingestion/jobs.py`）跟踪状态（`queued/running/retryable/failed/succeeded`）、处理器名称和版本、尝试次数、最大尝试数和租约。交付使用由任务 id 派生的调用方稳定构建键，因此词法和向量构建尝试共享同一身份。重试某阶段从不复制版本、块、嵌入、图断言或任务。
+任务系统（`src/uveriq/ingestion/jobs.py`）跟踪状态（`queued/running/retryable/failed/succeeded`）、处理器名称和版本、尝试次数、最大尝试数和租约。交付使用由任务 id 派生的调用方稳定构建键，因此词法和向量构建尝试共享同一身份。重试某阶段从不复制版本、块、嵌入、图断言或任务。
 
 ### 发布
 
@@ -129,7 +129,7 @@ upload
 
 分块由画像驱动。有版本的 `IngestionProfile` 选择分块策略和大小/重叠预算。`ProfileService` 创建并持久化画像；`DefaultProfileRouter` 每次摄入选择画像（默认为 `default-structure` 画像，使用结构感知策略，320 token 上限）。
 
-已实现的分块器（`src/pi_rag/chunking.py`）：
+已实现的分块器（`src/uveriq/chunking.py`）：
 
 - `FixedTokenChunker` —— 带重叠的固定大小 token 窗口。
 - `StructureAwareChunker` —— 尊重文档结构；交付中的默认值。
@@ -145,7 +145,7 @@ upload
 
 ### 词法检索（BM25）
 
-`BM25SearchService` 在 `pi-rag-chunks-v1` 索引上把命中分组到文档级。查询被限制在那些已为调用方文档版本处于发布、就绪"代"（generation）的文档。`OpenSearchBM25Backend` 强制严格映射，并对内容和标题（标题权重 ×2）做多字段匹配，带租户、知识库、代和块类型（leaf + child）的词项过滤器。
+`BM25SearchService` 在 `uveriq-chunks-v1` 索引上把命中分组到文档级。查询被限制在那些已为调用方文档版本处于发布、就绪"代"（generation）的文档。`OpenSearchBM25Backend` 强制严格映射，并对内容和标题（标题权重 ×2）做多字段匹配，带租户、知识库、代和块类型（leaf + child）的词项过滤器。
 
 ### 向量与混合检索
 
@@ -169,11 +169,11 @@ Pi 智能体是 AUTO 和 DEEP 路由的规划层。它是主要智能体运行�
 
 `PiRetrievalRuntime`（构建于 `@earendil-works/pi-agent-core` 和 `@earendil-works/pi-ai`）运行无会话的 `agentLoop`，配每种路由的策略：
 
-| 路由 | maxTurns | maxToolCalls | 超时 | maxToolResultBytes | 累计预算 |
-|---|---|---|---|---|---|
-| FAST | 3 | 2 | 5,000 ms | 64 KB | 128 KB |
-| AUTO | 5 | 6 | 10,000 ms | 128 KB | 256 KB |
-| DEEP | 8 | 12 | 20,000 ms | 256 KB | 512 KB |
+| 路由   | maxTurns | maxToolCalls | 超时        | maxToolResultBytes | 累计预算   |
+| ---- | -------- | ------------ | --------- | ------------------ | ------ |
+| FAST | 3        | 2            | 5,000 ms  | 64 KB              | 128 KB |
+| AUTO | 5        | 6            | 10,000 ms | 128 KB             | 256 KB |
+| DEEP | 8        | 12           | 20,000 ms | 256 KB             | 512 KB |
 
 预算耗尽时返回最佳已校验的部分结果并附显式警告（`agent_turn_budget`、`agent_tool_budget`、`agent_timeout`、`agent_route_unavailable`、`pi_selection_unavailable`）。
 
@@ -219,7 +219,7 @@ Knowledge VFS 是对已授权规范知识的只读逻辑视图（`KnowledgeVfs`�
 
 ### 抽取
 
-真实 LLM 图抽取已接入文档交付（ADR-0016，`src/pi_rag/delivery_graph.py`）。在词法/向量发布之后：
+真实 LLM 图抽取已接入文档交付（ADR-0016，`src/uveriq/delivery_graph.py`）。在词法/向量发布之后：
 
 1. `PostgresGraphEvidenceLoader` 为文档版本加载规范证据，必要时物化它。
 2. `LLMGraphExtractor` 用严格抽取提示调用 `LLMProvider`。
@@ -256,7 +256,7 @@ Knowledge VFS 是对已授权规范知识的只读逻辑视图（`KnowledgeVfs`�
 
 ## 12. 模型
 
-所有模型/提供方调用都位于四个适配器接口之后：`EmbeddingProvider`、`RerankProvider`、`LLMProvider` 和 `VisionProvider`（`src/pi_rag/providers/contracts.py`）。HTTP 适配器（`src/pi_rag/providers/http.py`）调用匹配 OpenAI 风格契约的端点：`/embeddings`、`/rerank` 和 `/chat/completions`。
+所有模型/提供方调用都位于四个适配器接口之后：`EmbeddingProvider`、`RerankProvider`、`LLMProvider` 和 `VisionProvider`（`src/uveriq/providers/contracts.py`）。HTTP 适配器（`src/uveriq/providers/http.py`）调用匹配 OpenAI 风格契约的端点：`/embeddings`、`/rerank` 和 `/chat/completions`。
 
 - 嵌入调用是批量且维度严格的：客户端在写入后端之前，会拒绝维度与配置的 `EMBEDDING_DIMENSIONS` 不匹配的结果。
 - LLM 调用被图抽取器和 Pi AUTO/DEEP 规划使用。
@@ -272,7 +272,7 @@ Knowledge VFS 是对已授权规范知识的只读逻辑视图（`KnowledgeVfs`�
 - **控制平面**（Node/Fastify，端口 3001）和**内部交付 API**（Python/FastAPI，端口 18080）——控制平面通过已认证的内部端点调用内部交付运行时。
 - **Web**（Next.js，端口 3000）——代理到控制平面的浏览器工作台。
 
-所有开发服务都通过 `pi-rag-dev` 边界（`infra/docker-compose.dev.yml`）中的 WSL Docker Compose 运行，可丢弃容器 `tmpfs` 且无命名卷。服务只绑定到 localhost。Python 使用 `.venv` 处的仓库本地 `uv` 环境；Node 依赖是仓库本地的。单一 `scripts/infra.ps1` 入口使 Docker 命令保持限定在 `pi-rag-dev`。
+所有开发服务都通过 `uveriq-dev` 边界（`infra/docker-compose.dev.yml`）中的 WSL Docker Compose 运行，可丢弃容器 `tmpfs` 且无命名卷。服务只绑定到 localhost。Python 使用 `.venv` 处的仓库本地 `uv` 环境；Node 依赖是仓库本地的。单一 `scripts/infra.ps1` 入口使 Docker 命令保持限定在 `uveriq-dev`。
 
 ## 14. 可靠性
 

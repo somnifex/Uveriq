@@ -16,7 +16,7 @@ Live-model tests must have an explicit marker/command and must never run with th
 - Run Python commands through root `uv`, normally `uv run pytest`.
 - Use `.venv` created by `uv`; do not fall back to global Python.
 - Store caches, logs, generated fixtures, reports, and temporary files under `.runtime/` or runner-managed project paths.
-- Start infrastructure only with the project Compose file; use the `pi-rag-dev` project name and its disposable `tmpfs` service data.
+- Start infrastructure only with the project Compose file; use the `uveriq-dev` project name and its disposable `tmpfs` service data.
 - Never target unrelated host or Docker services.
 
 ## Required Coverage by Concern

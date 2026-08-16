@@ -39,6 +39,6 @@ Create the root `uv` project, repair/recreate the repository-local `.venv`, lock
 
 ## Result
 
-- Implemented: added the root `uv` manifest and lockfile, a minimal `pi_rag` package, and a deterministic unit smoke test; synchronized the repository-local `.venv`.
+- Implemented: added the root `uv` manifest and lockfile, a minimal `uveriq` package, and a deterministic unit smoke test; synchronized the repository-local `.venv`.
 - Commands run and outcomes: `uv sync` succeeded; `uv run python --version` reported Python 3.12.10; `uv run pytest` passed 1 test; direct `.venv/Scripts/python.exe --version` succeeded.
 - Remaining issues: TypeScript workspace setup belongs to `TASK-0003`.

@@ -13,7 +13,7 @@ import type {
   RetrievalCapability,
   SearchResponse,
   SearchRoute,
-} from "@pi-rag/contracts";
+} from "@uveriq/contracts";
 
 type View = "search" | "documents" | "settings";
 
@@ -146,7 +146,7 @@ export default function HomePage() {
 
   const handleFailure = useCallback((reason: unknown) => {
     if (reason instanceof ApiError && reason.status === 401) {
-      sessionStorage.removeItem("pi-rag-workspace-key");
+      sessionStorage.removeItem("uveriq-workspace-key");
       setWorkspaceKey("");
       setError("工作区密钥无效，请重新输入。");
       return;
@@ -178,7 +178,7 @@ export default function HomePage() {
   }, [workspaceKey, selectedId]);
 
   useEffect(() => {
-    const saved = sessionStorage.getItem("pi-rag-workspace-key") ?? "";
+    const saved = sessionStorage.getItem("uveriq-workspace-key") ?? "";
     if (!saved) return;
     setWorkspaceKey(saved);
     void loadKnowledgeBases(saved).catch(handleFailure);
@@ -216,7 +216,7 @@ export default function HomePage() {
     setError("");
     try {
       await loadKnowledgeBases(key);
-      sessionStorage.setItem("pi-rag-workspace-key", key);
+      sessionStorage.setItem("uveriq-workspace-key", key);
       setWorkspaceKey(key);
       setDraftKey("");
     } catch (reason) {
@@ -227,7 +227,7 @@ export default function HomePage() {
   }
 
   function disconnect() {
-    sessionStorage.removeItem("pi-rag-workspace-key");
+    sessionStorage.removeItem("uveriq-workspace-key");
     setWorkspaceKey("");
     setKnowledgeBases([]);
     setSelectedId("");
@@ -363,7 +363,7 @@ export default function HomePage() {
     return (
       <main className="gate-shell">
         <section className="gate-card" aria-labelledby="gate-title">
-          <p className="eyebrow">PI KNOWLEDGE WORKSPACE</p>
+          <p className="eyebrow">UVERIQ</p>
           <h1 id="gate-title">从原文，到可核验的答案。</h1>
           <p className="gate-copy">连接你的工作区，搜索文档、检查引用，并随时回到原始文件。</p>
           <form onSubmit={connect} className="gate-form">
@@ -390,8 +390,8 @@ export default function HomePage() {
     <main className="app-shell">
       <aside className="sidebar">
         <div>
-          <p className="brand">Pi Knowledge</p>
-          <p className="brand-subtitle">可追溯知识工作台</p>
+          <p className="brand">Uveriq</p>
+          <p className="brand-subtitle">Agentic Knowledge Retrieval</p>
         </div>
         <nav aria-label="主要功能">
           <button className={view === "search" ? "nav-active" : ""} onClick={() => setView("search")}>检索</button>

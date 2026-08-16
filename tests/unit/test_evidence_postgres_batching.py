@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from uuid import UUID, uuid4
 
-from pi_rag.evidence_postgres import PostgresEvidenceRepository
+from uveriq.evidence_postgres import PostgresEvidenceRepository
 
 TENANT_ID = UUID("10000000-0000-0000-0000-000000001501")
 KNOWLEDGE_BASE_ID = UUID("00000000-0000-0000-0000-000000001501")
@@ -122,7 +122,7 @@ def test_evidence_materialization_batches_context_and_span_queries() -> None:
     connection, chunk_ids, _ = _prepare(chunks=4)
     repository = PostgresEvidenceRepository("postgres://example")
     # psycopg.connect is replaced by patching the module attribute below.
-    import pi_rag.evidence_postgres as module
+    import uveriq.evidence_postgres as module
 
     original = module.psycopg.connect
     module.psycopg.connect = lambda _url: connection
@@ -144,7 +144,7 @@ def test_evidence_materialization_batches_context_and_span_queries() -> None:
 def test_evidence_materialization_preserves_input_order_and_deduplicates() -> None:
     connection, chunk_ids, _ = _prepare(chunks=2)
     repository = PostgresEvidenceRepository("postgres://example")
-    import pi_rag.evidence_postgres as module
+    import uveriq.evidence_postgres as module
 
     original = module.psycopg.connect
     module.psycopg.connect = lambda _url: connection

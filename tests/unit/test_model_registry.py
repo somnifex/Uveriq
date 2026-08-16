@@ -1,6 +1,6 @@
 from uuid import uuid4
 
-from pi_rag.model_registry import ModelRegistryEntry, ModelRegistryRecord
+from uveriq.model_registry import ModelRegistryEntry, ModelRegistryRecord
 
 
 def test_registry_entry_approved_flag_reflects_state() -> None:

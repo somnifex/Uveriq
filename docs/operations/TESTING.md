@@ -18,7 +18,7 @@
 - 通过根 `uv` 运行 Python 命令，通常是 `uv run pytest`。
 - 使用 `uv` 创建的 `.venv`；不要回退到全局 Python。
 - 把缓存、日志、生成的夹具、报告和临时文件存储在 `.runtime/` 下。
-- 只用项目 Compose 文件、`pi-rag-dev` 项目名及其可丢弃 `tmpfs` 服务数据启动基础设施。
+- 只用项目 Compose 文件、`uveriq-dev` 项目名及其可丢弃 `tmpfs` 服务数据启动基础设施。
 - 绝不针对无关的宿主或 Docker 服务。
 
 ## 按关注点要求的覆盖
@@ -52,7 +52,7 @@
 # 默认：确定性，无 Docker，无实时模型
 scripts/verify-project.ps1
 
-# 完整集成：一次性迁移、向量、VFS、图、评估和上传到评估路径；每个套件后清理 pi-rag-dev 资源
+# 完整集成：一次性迁移、向量、VFS、图、评估和上传到评估路径；每个套件后清理 uveriq-dev 资源
 scripts/verify-project.ps1 -Integration
 ```
 

@@ -60,7 +60,7 @@
 - 所有秘密值在控制平面上用 `SecretValue` 包裹，它序列化为 `[REDACTED]`，且从不通过正常日志打印。
 - 结构化日志器打码已知秘密键/值模式。
 - `.env` 被 gitignore；已提交的文件和文档不包含真实密钥。
-- Docker 命令始终限定在 `pi-rag-dev`，且 `.env` 从不被打印。
+- Docker 命令始终限定在 `uveriq-dev`，且 `.env` 从不被打印。
 
 ## 下一步
 

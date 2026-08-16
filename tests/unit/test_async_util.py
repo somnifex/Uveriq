@@ -1,6 +1,6 @@
 import asyncio
 
-from pi_rag.async_util import run_coroutine
+from uveriq.async_util import run_coroutine
 
 
 async def _value(value):

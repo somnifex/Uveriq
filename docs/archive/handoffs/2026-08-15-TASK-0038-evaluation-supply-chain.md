@@ -8,8 +8,8 @@ Status: done
 
 - **Expanded golden dataset** (`TASK-0038`, ADR-0015): `EvaluationCase` now supports `expected_no_results` and `forbidden_titles`; the evaluator handles no-answer and isolation cases. The dataset `tests/fixtures/evaluation/citation-baseline.json` grew from 1 keyword case to 4: exact keyword, natural-language paraphrase, out-of-domain no-answer, and cross-tenant isolation. Files: `apps/control-plane/src/evaluation.ts`, `tests/fixtures/evaluation/citation-baseline.json`, `apps/control-plane/src/document-delivery-integration-check.ts`.
 - **Live-model gate isolation**: `scripts/test-live-providers.ps1` stays opt-in (no-ops when `.env` is absent/incomplete). A Node invariant test asserts it is referenced by neither `verify-project.ps1` nor the default `pnpm test` script. Files: `tests/node/workspace-boundaries.test.mjs`.
-- **Supply-chain closure** (`TASK-0038`): added project `LICENSE` (Apache-2.0) and `NOTICE`. `scripts/generate-sbom.ps1` emits a SPDX-2.3 SBOM to `.runtime/sbom/sbom.json` (gitignored) from a declared dependency registry. `scripts/check-licenses.ps1` runs the license gate: fails on AGPL/SSPL/BSL/Elastic among direct dependencies and surfaces LGPL/CC-BY packages for legal review without failing. Files: `src/pi_rag/supply_chain.py`, `src/pi_rag/supply_chain_check.py`, `src/pi_rag/_dependencies.py`, `scripts/generate-sbom.ps1`, `scripts/check-licenses.ps1`, `LICENSE`, `NOTICE`.
-- **Model registry** (`TASK-0038`): migration `0013_model_registry` and `ModelRegistryEntry`/`ModelRegistryRecord` domain types record provider/model/revision/dimensions/license/source/approval_state without secrets. The registry is the supply-chain record of approved model weights; secrets stay in `.env`. Files: `migrations/versions/0013_model_registry.py`, `src/pi_rag/model_registry.py`.
+- **Supply-chain closure** (`TASK-0038`): added project `LICENSE` (Apache-2.0) and `NOTICE`. `scripts/generate-sbom.ps1` emits a SPDX-2.3 SBOM to `.runtime/sbom/sbom.json` (gitignored) from a declared dependency registry. `scripts/check-licenses.ps1` runs the license gate: fails on AGPL/SSPL/BSL/Elastic among direct dependencies and surfaces LGPL/CC-BY packages for legal review without failing. Files: `src/uveriq/supply_chain.py`, `src/uveriq/supply_chain_check.py`, `src/uveriq/_dependencies.py`, `scripts/generate-sbom.ps1`, `scripts/check-licenses.ps1`, `LICENSE`, `NOTICE`.
+- **Model registry** (`TASK-0038`): migration `0013_model_registry` and `ModelRegistryEntry`/`ModelRegistryRecord` domain types record provider/model/revision/dimensions/license/source/approval_state without secrets. The registry is the supply-chain record of approved model weights; secrets stay in `.env`. Files: `migrations/versions/0013_model_registry.py`, `src/uveriq/model_registry.py`.
 
 ## Verified
 
@@ -37,6 +37,6 @@ Status: done
 ## Safety Notes
 
 - Default suites stay deterministic and offline; no real model was called.
-- Docker commands remained scoped to `pi-rag-dev`; every integration wrapper cleaned up afterward.
+- Docker commands remained scoped to `uveriq-dev`; every integration wrapper cleaned up afterward.
 - `.env` stayed ignored and unprinted; the SBOM and license gate never read or emit secrets.
 - License metadata is engineering risk identification, not legal advice.

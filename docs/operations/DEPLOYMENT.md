@@ -24,7 +24,7 @@ scripts/infra.ps1 --profile tools run --rm migrate upgrade head
 ### 3. 启动交付服务
 
 ```powershell
-$env:INTERNAL_SERVICE_TOKEN = "pi_rag_internal_dev_only"
+$env:INTERNAL_SERVICE_TOKEN = "uveriq_internal_dev_only"
 scripts/infra.ps1 --profile tools up -d delivery-api
 ```
 
@@ -33,11 +33,11 @@ scripts/infra.ps1 --profile tools up -d delivery-api
 ```powershell
 # control plane
 $env:INTERNAL_DELIVERY_URL = "http://127.0.0.1:18080"
-$env:INTERNAL_SERVICE_TOKEN = "pi_rag_internal_dev_only"
-scripts/pnpm.ps1 --filter @pi-rag/control-plane dev
+$env:INTERNAL_SERVICE_TOKEN = "uveriq_internal_dev_only"
+scripts/pnpm.ps1 --filter @uveriq/control-plane dev
 
 # web
-scripts/pnpm.ps1 --filter @pi-rag/web dev
+scripts/pnpm.ps1 --filter @uveriq/web dev
 ```
 
 打开 `http://127.0.0.1:3000`。

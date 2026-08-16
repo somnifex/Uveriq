@@ -1,10 +1,10 @@
 from types import SimpleNamespace
 from uuid import UUID
 
-from pi_rag.delivery_api import RuntimeFacade
-from pi_rag.domain import SearchMeta, SearchResponse, SearchRoute, TraceStatus
-from pi_rag.retrieval import DocumentCandidate
-from pi_rag.vector_retrieval import HybridSearchOutcome
+from uveriq.delivery_api import RuntimeFacade
+from uveriq.domain import SearchMeta, SearchResponse, SearchRoute, TraceStatus
+from uveriq.retrieval import DocumentCandidate
+from uveriq.vector_retrieval import HybridSearchOutcome
 
 TENANT = UUID("10000000-0000-4000-8000-000000000001")
 KB = UUID("20000000-0000-4000-8000-000000000001")

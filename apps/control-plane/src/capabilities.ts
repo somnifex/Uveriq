@@ -3,7 +3,7 @@ import type {
   PlatformCapabilities,
   RetrievalCapability,
   SearchRoute,
-} from "@pi-rag/contracts";
+} from "@uveriq/contracts";
 
 import type { RetrievalService } from "./search.js";
 

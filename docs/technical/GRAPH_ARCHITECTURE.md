@@ -4,7 +4,7 @@
 
 ## 存储
 
-`ApacheAgeGraphBackend`（`src/pi_rag/graph_age.py`）在 **Apache AGE**（PostgreSQL 的图扩展）中存储实体和 `RELATED` 关系。`GraphSearchService` 执行一跳或两跳遍历（`max_hops in {1, 2}`），并通过别名感知匹配查找种子实体。
+`ApacheAgeGraphBackend`（`src/uveriq/graph_age.py`）在 **Apache AGE**（PostgreSQL 的图扩展）中存储实体和 `RELATED` 关系。`GraphSearchService` 执行一跳或两跳遍历（`max_hops in {1, 2}`），并通过别名感知匹配查找种子实体。
 
 ## 证据链接
 
@@ -16,7 +16,7 @@
 
 ## 抽取
 
-真实 LLM 图抽取已接入文档交付（ADR-0016、`src/pi_rag/delivery_graph.py`）。在词法/向量发布之后：
+真实 LLM 图抽取已接入文档交付（ADR-0016、`src/uveriq/delivery_graph.py`）。在词法/向量发布之后：
 
 1. `PostgresGraphEvidenceLoader` 为文档版本加载规范证据，必要时物化它。
 2. `LLMGraphExtractor` 用严格抽取提示调用 `LLMProvider`。

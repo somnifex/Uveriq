@@ -4,7 +4,7 @@ import process from "node:process";
 
 const webRoot = path.resolve(process.argv[2] ?? "apps/web");
 const sourceExtensions = new Set([".js", ".jsx", ".mjs", ".ts", ".tsx"]);
-const serverOnlyImport = /(?:@pi-rag\/control-plane|(?:^|\/)control-plane(?:\/|$)|server-config)/;
+const serverOnlyImport = /(?:@uveriq\/control-plane|(?:^|\/)control-plane(?:\/|$)|server-config)/;
 const importSpecifier = /(?:from\s+|import\s*\()\s*["']([^"']+)["']/g;
 
 async function sourceFiles(directory) {

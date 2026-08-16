@@ -6,8 +6,8 @@ Status: done
 
 ## Completed
 
-- **Graph extractor** (`TASK-0039`, ADR-0016): `GraphExtractor` protocol + `LLMGraphExtractor` using `HttpLLMProvider` + `parse_extraction` + a bounded extraction prompt that cites only the document version's evidence. Extraction validates that all cited evidence belongs to the document version before indexing. Files: `src/pi_rag/graph_extractor.py`.
-- **Delivery wiring** (`TASK-0039`): `DeliveryGraphIndexer` coordinates evidence load → extract → `GraphIndexService.index`; `PostgresGraphEvidenceLoader` reads a document version's evidence with tenant/KB authorization. An optional `graph_indexer` is wired into `DeliveryCoordinator._execute`, run after lexical/vector indexing succeeds and before the repository `complete`. Extraction failures are non-fatal: the lexical/vector publication still completes and the document becomes ready; the failed graph generation is recorded. `_graph_indexer_from_env` constructs the indexer from `LLM_*` env vars in `build_runtime`. Files: `src/pi_rag/delivery_graph.py`, `src/pi_rag/delivery.py`, `src/pi_rag/delivery_api.py`.
+- **Graph extractor** (`TASK-0039`, ADR-0016): `GraphExtractor` protocol + `LLMGraphExtractor` using `HttpLLMProvider` + `parse_extraction` + a bounded extraction prompt that cites only the document version's evidence. Extraction validates that all cited evidence belongs to the document version before indexing. Files: `src/uveriq/graph_extractor.py`.
+- **Delivery wiring** (`TASK-0039`): `DeliveryGraphIndexer` coordinates evidence load → extract → `GraphIndexService.index`; `PostgresGraphEvidenceLoader` reads a document version's evidence with tenant/KB authorization. An optional `graph_indexer` is wired into `DeliveryCoordinator._execute`, run after lexical/vector indexing succeeds and before the repository `complete`. Extraction failures are non-fatal: the lexical/vector publication still completes and the document becomes ready; the failed graph generation is recorded. `_graph_indexer_from_env` constructs the indexer from `LLM_*` env vars in `build_runtime`. Files: `src/uveriq/delivery_graph.py`, `src/uveriq/delivery.py`, `src/uveriq/delivery_api.py`.
 
 ## Design notes
 
@@ -38,5 +38,5 @@ Status: done
 ## Safety Notes
 
 - Default suites stay deterministic and offline; no real model was called.
-- Docker commands remained scoped to `pi-rag-dev`; every integration wrapper cleaned up afterward.
+- Docker commands remained scoped to `uveriq-dev`; every integration wrapper cleaned up afterward.
 - `.env` stayed ignored and unprinted; the extractor only reads canonical evidence text, never raw object-store bytes or credentials.

@@ -50,7 +50,7 @@ importers:
       '@fastify/multipart':
         specifier: ^10.1.1
         version: 10.1.1
-      '@pi-rag/contracts':
+      '@uveriq/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
       dotenv:
@@ -71,7 +71,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@pi-rag/contracts':
+      '@uveriq/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
       next:

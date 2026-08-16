@@ -5,13 +5,13 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from pi_rag.graph import EntityAlias, GraphProcessorIdentity
-from pi_rag.graph_extractor import (
+from uveriq.graph import EntityAlias, GraphProcessorIdentity
+from uveriq.graph_extractor import (
     ExtractedEvidence,
     GraphExtractionError,
     LLMGraphExtractor,
 )
-from pi_rag.providers.contracts import LLMRequest, LLMResult
+from uveriq.providers.contracts import LLMRequest, LLMResult
 
 EVIDENCE_ID = UUID("50000000-0000-4000-8000-000000000001")
 TENANT_ID = UUID("10000000-0000-4000-8000-000000001301")

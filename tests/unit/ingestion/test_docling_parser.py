@@ -1,6 +1,6 @@
 import pytest
 
-from pi_rag.ingestion import DoclingParser, InvalidSourceContentError
+from uveriq.ingestion import DoclingParser, InvalidSourceContentError
 
 
 def test_docling_html_parser_extracts_structure_without_remote_fetch() -> None:

@@ -2,7 +2,7 @@ import type {
   CapabilityUnavailableReason,
   ChunkPreviewResponse,
   SearchResponse,
-} from "@pi-rag/contracts";
+} from "@uveriq/contracts";
 
 import {
   DocumentInputError,

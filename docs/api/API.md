@@ -124,4 +124,4 @@ x-tenant-id: <tenant-uuid>
 | `POST /internal/v1/knowledge-bases/{kb}/tools/evidence` | 把块解析为证据（Pi 工具）。 |
 | `POST /internal/v1/knowledge-bases/{kb}/tools/graph` | 图候选（Pi 工具）。 |
 
-这些位于 `src/pi_rag/delivery_api.py`。
+这些位于 `src/uveriq/delivery_api.py`。

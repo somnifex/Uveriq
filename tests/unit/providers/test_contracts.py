@@ -1,6 +1,6 @@
 import asyncio
 
-from pi_rag.providers import (
+from uveriq.providers import (
     EmbeddingProvider,
     EmbeddingRequest,
     EmbeddingResult,

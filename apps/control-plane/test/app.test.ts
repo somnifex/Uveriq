@@ -17,7 +17,7 @@ import {
   type KnowledgeBaseRepository,
 } from "../src/knowledge-bases.js";
 import type { DocumentService } from "../src/documents.js";
-import type { DocumentItem, IngestionJobItem } from "@pi-rag/contracts";
+import type { DocumentItem, IngestionJobItem } from "@uveriq/contracts";
 import type { RetrievalService } from "../src/search.js";
 
 test("control plane can be constructed without external services", async () => {
@@ -291,7 +291,7 @@ test("document routes preserve authenticated tenant scope across upload and sour
     documents: fixture.service,
   });
   const headers = { authorization: "Bearer workspace-key" };
-  const boundary = "pi-rag-test-boundary";
+  const boundary = "uveriq-test-boundary";
 
   const upload = await app.inject({
     method: "POST",

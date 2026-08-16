@@ -1,6 +1,6 @@
 # Local Development Infrastructure
 
-All services use the fixed `pi-rag-dev` Compose project. Development infrastructure is test-only: PostgreSQL, OpenSearch, and object-storage data live in container `tmpfs` mounts and are discarded by `down`. Default host ports are PostgreSQL `55432`, OpenSearch `19200`, and S3 `18333`; optional overrides are read from the ignored root `.env`.
+All services use the fixed `uveriq-dev` Compose project. Development infrastructure is test-only: PostgreSQL, OpenSearch, and object-storage data live in container `tmpfs` mounts and are discarded by `down`. Default host ports are PostgreSQL `55432`, OpenSearch `19200`, and S3 `18333`; optional overrides are read from the ignored root `.env`.
 
 Run from the repository root:
 
@@ -11,7 +11,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/infra.ps1 ps
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/infra.ps1 down
 ```
 
-`down` is always scoped to `pi-rag-dev`. It removes this project's containers and network, including all temporary service data. No Docker named volumes are created. Do not use global Docker prune commands.
+`down` is always scoped to `uveriq-dev`. It removes this project's containers and network, including all temporary service data. No Docker named volumes are created. Do not use global Docker prune commands.
 
 Run the complete disposable-infrastructure integration check in one WSL session:
 

@@ -6,7 +6,7 @@ import test from "node:test";
 import { ConfigurationError, loadConfig } from "../src/config.js";
 
 const validEnvironment = {
-  DATABASE_URL: "postgresql://app:synthetic@localhost:5432/pi_rag",
+  DATABASE_URL: "postgresql://app:synthetic@localhost:5432/uveriq",
   OPENSEARCH_URL: "http://localhost:9200",
   OBJECT_STORAGE_ENDPOINT: "http://localhost:9000",
   OBJECT_STORAGE_ACCESS_KEY: "synthetic-access",

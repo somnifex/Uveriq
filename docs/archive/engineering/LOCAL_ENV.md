@@ -30,7 +30,7 @@ If a Node application is introduced, select one package manager in an ADR or boo
 
 PostgreSQL, OpenSearch, object storage, graph databases, and supporting services may run only in the existing WSL Docker environment through a project-owned `infra/docker-compose.dev.yml`.
 
-Use only the pinned services, ports, health checks, and resource limits in `infra/docker-compose.dev.yml` under the `pi-rag-dev` project name. Development service data uses container `tmpfs` and is discarded on scoped `down`; never reuse or prune resources from other projects.
+Use only the pinned services, ports, health checks, and resource limits in `infra/docker-compose.dev.yml` under the `uveriq-dev` project name. Development service data uses container `tmpfs` and is discarded on scoped `down`; never reuse or prune resources from other projects.
 
 ## Runtime Layout
 

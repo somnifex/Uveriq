@@ -11,7 +11,7 @@ from sqlalchemy import create_engine, pool
 repository_root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(repository_root / "src"))
 
-from pi_rag.db import validate_integration_database_target
+from uveriq.db import validate_integration_database_target
 
 config = context.config
 
@@ -26,11 +26,11 @@ def get_database_url() -> str:
     if not database_url:
         raise RuntimeError("DATABASE_URL is required to run migrations.")
 
-    if os.environ.get("PI_RAG_MIGRATION_SCOPE") == "integration":
+    if os.environ.get("UVERIQ_MIGRATION_SCOPE") == "integration" or os.environ.get("PI_RAG_MIGRATION_SCOPE") == "integration":
         validate_integration_database_target(
             database_url,
-            declared_host=os.environ.get("PI_RAG_INTEGRATION_DB_HOST", ""),
-            declared_database=os.environ.get("PI_RAG_INTEGRATION_DB_NAME", ""),
+            declared_host=os.environ.get("UVERIQ_INTEGRATION_DB_HOST") or os.environ.get("PI_RAG_INTEGRATION_DB_HOST", ""),
+            declared_database=os.environ.get("UVERIQ_INTEGRATION_DB_NAME") or os.environ.get("PI_RAG_INTEGRATION_DB_NAME", ""),
         )
 
     return database_url

@@ -3,7 +3,7 @@ from uuid import uuid4
 
 import pytest
 
-from pi_rag.domain import DocumentNode, DocumentVersion, DocumentVersionStatus, SourceFile
+from uveriq.domain import DocumentNode, DocumentVersion, DocumentVersionStatus, SourceFile
 
 NOW = datetime(2026, 8, 15, tzinfo=UTC)
 CHECKSUM = "a" * 64

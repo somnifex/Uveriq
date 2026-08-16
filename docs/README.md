@@ -1,6 +1,6 @@
-# Pi Agentic 混合 RAG 平台 — 文档
+# Uveriq — 文档
 
-Pi Agentic 混合 RAG 平台的文档。下面的导航映射文档树。从[README](../README.md)或[快速开始](getting-started/QUICKSTART.md)开始。
+Uveriq 的文档。下面的导航映射文档树。从[README](../README.md)或[快速开始](getting-started/QUICKSTART.md)开始。
 
 ## 快速开始
 

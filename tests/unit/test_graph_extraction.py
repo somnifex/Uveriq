@@ -3,8 +3,8 @@ from uuid import UUID
 
 import pytest
 
-from pi_rag.graph import EntityAlias, EntityAssertion, EntityMention, RelationshipAssertion
-from pi_rag.graph_extraction import ExtractionError, parse_extraction
+from uveriq.graph import EntityAlias, EntityAssertion, EntityMention, RelationshipAssertion
+from uveriq.graph_extraction import ExtractionError, parse_extraction
 
 EVIDENCE = UUID("50000000-0000-4000-8000-000000000001")
 EVIDENCE_2 = UUID("50000000-0000-4000-8000-000000000002")

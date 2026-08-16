@@ -51,5 +51,5 @@ scripts/verify-project.ps1 -> complete default project verification passes
 ## Result
 
 - Implemented: versioned reviewable dataset, deterministic quality metrics and failure thresholds, safe JSON report, real upload-to-search evaluation, and unified project verification command.
-- Commands run and outcomes: `scripts/verify-project.ps1 -Integration` passed repository validation, 74 Python tests, 40 Node tests, lint, typecheck, both production builds, repeatable migrations, vector/hybrid retrieval, Knowledge VFS, Apache AGE graph retrieval, and the evaluation gate. Final report measured 1.0 document recall, citation coverage, citation correctness, and tool-budget compliance with 82 ms P50/P95 latency. No `pi-rag-dev` containers or volumes remained.
+- Commands run and outcomes: `scripts/verify-project.ps1 -Integration` passed repository validation, 74 Python tests, 40 Node tests, lint, typecheck, both production builds, repeatable migrations, vector/hybrid retrieval, Knowledge VFS, Apache AGE graph retrieval, and the evaluation gate. Final report measured 1.0 document recall, citation coverage, citation correctness, and tool-budget compliance with 82 ms P50/P95 latency. No `uveriq-dev` containers or volumes remained.
 - Remaining issues: no planned roadmap work remains. Live-model behavior remains an explicitly selected optional test surface.

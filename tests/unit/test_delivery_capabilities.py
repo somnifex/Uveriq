@@ -4,8 +4,8 @@ from uuid import UUID
 import pytest
 from fastapi import HTTPException
 
-from pi_rag.delivery_api import BM25ReadinessService, RetrievalReadinessService, create_app
-from pi_rag.ingestion import KnowledgeBaseAccessError
+from uveriq.delivery_api import BM25ReadinessService, RetrievalReadinessService, create_app
+from uveriq.ingestion import KnowledgeBaseAccessError
 
 TENANT_ID = UUID("10000000-0000-4000-8000-000000001101")
 KNOWLEDGE_BASE_ID = UUID("20000000-0000-4000-8000-000000001101")
@@ -56,7 +56,7 @@ def readiness(generation_ids: tuple[UUID, ...], backend: FakeBackend):
         delivery,  # type: ignore[arg-type]
         publications,
         backend,
-        index_name="pi-rag-chunks-v1",
+        index_name="uveriq-chunks-v1",
     )
     return service, delivery, publications
 
@@ -101,7 +101,7 @@ def test_bm25_is_ready_only_with_a_published_generation_and_present_index() -> N
         "retrieval": {"bm25": True},
         "unavailable_reasons": {"retrieval": {}},
     }
-    assert backend.requested_index == "pi-rag-chunks-v1"
+    assert backend.requested_index == "uveriq-chunks-v1"
 
 
 def test_readiness_preserves_knowledge_base_authorization() -> None:
@@ -109,7 +109,7 @@ def test_readiness_preserves_knowledge_base_authorization() -> None:
         FakeDelivery(authorized=False),  # type: ignore[arg-type]
         FakePublications((GENERATION_ID,)),
         FakeBackend(),
-        index_name="pi-rag-chunks-v1",
+        index_name="uveriq-chunks-v1",
     )
 
     with pytest.raises(KnowledgeBaseAccessError):
@@ -195,7 +195,7 @@ def hybrid_readiness(
     lexical_ids=(GENERATION_ID,),
     vector_ids=(GENERATION_ID,),
     vector_backend=FakeBackend(),
-    vector_index_name="pi-rag-vectors-v1-abcdef",
+    vector_index_name="uveriq-vectors-v1-abcdef",
     vector_backend_name="opensearch-vector:abcdef",
     rerank_configured=True,
 ):
@@ -205,7 +205,7 @@ def hybrid_readiness(
         delivery,
         publications,
         FakeBackend(),
-        lexical_index_name="pi-rag-chunks-v1",
+        lexical_index_name="uveriq-chunks-v1",
         vector_backend=vector_backend,
         vector_index_name=vector_index_name,
         vector_backend_name=vector_backend_name,

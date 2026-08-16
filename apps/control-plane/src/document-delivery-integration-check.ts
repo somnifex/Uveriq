@@ -71,7 +71,7 @@ try {
   );
   assert.deepEqual(emptyCapabilities.json().agent_routes, []);
 
-  const boundary = "pi-rag-delivery-e2e";
+  const boundary = "uveriq-delivery-e2e";
   const uploadRequest = {
     method: "POST" as const,
     url: `/v1/knowledge-bases/${knowledgeBaseId}/documents`,
@@ -236,7 +236,7 @@ try {
     "service_unavailable",
   );
 
-  const rawSearch = await fetch(`${opensearchUrl}/pi-rag-chunks-v1/_search`, {
+  const rawSearch = await fetch(`${opensearchUrl}/uveriq-chunks-v1/_search`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ query: { match: { content: "canonical originals" } } }),

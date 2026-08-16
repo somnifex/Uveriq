@@ -2,9 +2,9 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from pi_rag.domain import CitationLocator, SearchRoute, search_response_to_wire
-from pi_rag.evidence import EvidenceIntegrityError, EvidenceResponseAssembler, MaterializedEvidence
-from pi_rag.retrieval import DocumentCandidate
+from uveriq.domain import CitationLocator, SearchRoute, search_response_to_wire
+from uveriq.evidence import EvidenceIntegrityError, EvidenceResponseAssembler, MaterializedEvidence
+from uveriq.retrieval import DocumentCandidate
 
 TENANT_ID = UUID("10000000-0000-0000-0000-000000001301")
 KNOWLEDGE_BASE_ID = UUID("00000000-0000-0000-0000-000000001301")

@@ -36,7 +36,7 @@ Do not invent requirements when the repository already provides an answer.
 This repository implements a:
 
 ```text
-Pi Agentic Hybrid RAG Platform
+Uveriq — Agentic Knowledge Retrieval Platform
 ```
 
 Core responsibilities:

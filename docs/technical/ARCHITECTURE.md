@@ -5,7 +5,7 @@
 ## 仓库布局
 
 ```text
-src/pi_rag/                 Python 摄入和检索内核
+src/uveriq/                 Python 摄入和检索内核
   ingestion/                源保留、规范化、解析、任务
   providers/                Embedding / Rerank / LLM / Vision 适配器
   storage/                  S3 兼容对象存储
@@ -26,16 +26,16 @@ docs/                       文档（本目录树）
 
 - **Python** 位于 `.venv` 处的仓库本地 `uv` 环境中——从不用全局 pip、Conda 或系统 Python。
 - **Node** 依赖通过 pnpm 保持仓库本地。
-- **PostgreSQL、OpenSearch、SeaweedFS** 只通过项目自有的 `infra/docker-compose.dev.yml` 在 `pi-rag-dev` Compose 边界内运行，使用可丢弃的容器 `tmpfs` 且无命名卷。
+- **PostgreSQL、OpenSearch、SeaweedFS** 只通过项目自有的 `infra/docker-compose.dev.yml` 在 `uveriq-dev` Compose 边界内运行，使用可丢弃的容器 `tmpfs` 且无命名卷。
 - 运行时状态、日志、缓存和测试输出位于 `.runtime/`（gitignored）下。
 
 ## 服务
 
 | 服务                      | 技术                                    | 端口    |
 | ----------------------- | ------------------------------------- | ----- |
-| Web 工作台                 | Next.js（`@pi-rag/web`）                | 3000  |
-| 控制平面                    | Fastify（`@pi-rag/control-plane`）      | 3001  |
-| 内部交付 API                | Python FastAPI（`pi_rag.delivery_api`） | 18080 |
+| Web 工作台                 | Next.js（`@uveriq/web`）                | 3000  |
+| 控制平面                    | Fastify（`@uveriq/control-plane`）      | 3001  |
+| 内部交付 API                | Python FastAPI（`uveriq.delivery_api`） | 18080 |
 | PostgreSQL + Apache AGE | `apache/age:release_PG18_1.7.0`       | 55432 |
 | OpenSearch              | 3.7.0                                 | 19200 |
 | 对象存储                    | SeaweedFS 4.29                        | 18333 |

@@ -5,7 +5,7 @@ from uuid import UUID
 
 import pytest
 
-from pi_rag.graph import (
+from uveriq.graph import (
     EntityAssertion,
     GraphCandidate,
     GraphIndexService,

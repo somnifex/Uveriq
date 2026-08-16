@@ -4,7 +4,7 @@ from unittest import mock
 
 import pytest
 
-from pi_rag.providers import (
+from uveriq.providers import (
     EmbeddingRequest,
     HttpEmbeddingProvider,
     HttpLLMProvider,
@@ -204,7 +204,7 @@ def test_transport_maps_connection_failure_to_unavailable() -> None:
     transport = UrllibProviderTransport()
 
     with mock.patch(
-        "pi_rag.providers.http.urlopen", side_effect=TimeoutError("connection timed out")
+        "uveriq.providers.http.urlopen", side_effect=TimeoutError("connection timed out")
     ):
         with pytest.raises(ProviderError) as error:
             transport.request(

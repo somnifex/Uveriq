@@ -6,7 +6,7 @@
 
 - **Python** 只存在于 `<repo>/.venv` 中，用 `uv` 管理（`uv sync`、`uv run pytest`、`uv run python`）。绝不用 `sudo pip`、`pip install --user`、全局 pip、Conda 环境或系统 Python 修改。依赖属于 `pyproject.toml` 和 `uv.lock`。
 - **Node** 依赖通过 pnpm 保持仓库本地，带已提交的 lockfile。
-- **Docker** 基础设施只通过 `infra/docker-compose.dev.yml` 在 `pi-rag-dev` 项目名下使用可丢弃的 `tmpfs` 运行。绝不修改全局 Docker 配置或其他项目的资源。
+- **Docker** 基础设施只通过 `infra/docker-compose.dev.yml` 在 `uveriq-dev` 项目名下使用可丢弃的 `tmpfs` 运行。绝不修改全局 Docker 配置或其他项目的资源。
 - **运行时状态**属于 `.runtime/`（gitignored）下。所有命令和产物都从仓库根目录发起。
 
 ## 秘密

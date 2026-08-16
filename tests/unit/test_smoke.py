@@ -1,4 +1,4 @@
-from pi_rag import __version__
+from uveriq import __version__
 
 
 def test_package_imports() -> None:

@@ -26,7 +26,7 @@ FAST 路由是确定性的：
 
 ## 后端
 
-- **BM25** —— `OpenSearchBM25Backend`，基于 `pi-rag-chunks-v1` 索引；强制严格映射；对内容和标题（标题 ×2）做多匹配，带租户、知识库、代和块类型（leaf + child）的词项过滤器。
+- **BM25** —— `OpenSearchBM25Backend`，基于 `uveriq-chunks-v1` 索引；强制严格映射；对内容和标题（标题 ×2）做多匹配，带租户、知识库、代和块类型（leaf + child）的词项过滤器。
 - **向量** —— `OpenSearchVectorBackend`，用 `knn_vector`/HNSW/余弦相似度；索引身份从嵌入摘要派生（`opensearch-vector:{digest}`）。只在配置了嵌入提供方时可用；维度从不推断。
 - **重排** —— 对融合前缀的可选有界重排。
 

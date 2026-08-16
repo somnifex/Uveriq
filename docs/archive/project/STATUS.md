@@ -62,4 +62,4 @@ Audit remediation — Phases 1–10 complete, plus the Phase 7 deferred graph-ex
 - identity/RBAC, rate-limit, and audit state are in-memory and per-process; a real identity provider, shared rate-limit store, and durable audit backend are required for multi-node production
 - the SBOM is regenerated per release from a declared dependency registry; formal legal review of LGPL/CC-BY packages (`psycopg`, `sharp`, `caniuse-lite`) and model service terms is required before distribution
 - development service data is disposable and is not a production persistence design
-- Docker commands must remain scoped to `pi-rag-dev`, and `.env` must remain ignored and unprinted
+- Docker commands must remain scoped to `uveriq-dev`, and `.env` must remain ignored and unprinted

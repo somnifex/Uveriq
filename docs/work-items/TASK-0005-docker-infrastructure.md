@@ -46,6 +46,6 @@ Define project-owned WSL Compose services for PostgreSQL, OpenSearch, and S3-com
 
 ## Result
 
-- Implemented: pinned, resource-limited PostgreSQL, OpenSearch, and SeaweedFS services under the fixed `pi-rag-dev` project; all service data uses `tmpfs`; added scoped lifecycle and integration-test scripts.
+- Implemented: pinned, resource-limited PostgreSQL, OpenSearch, and SeaweedFS services under the fixed `uveriq-dev` project; all service data uses `tmpfs`; added scoped lifecycle and integration-test scripts.
 - Commands run and outcomes: Compose config validation passed; two complete start cycles reached three healthy services; SQL, OpenSearch HTTP, and S3 HTTP checks passed; a PostgreSQL marker was absent after scoped `down` and restart; no named volume or residual project container remained.
 - Remaining issues: database schema and migration behavior belong to `TASK-0006`.

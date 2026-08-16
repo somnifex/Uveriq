@@ -11,5 +11,5 @@ if ($LASTEXITCODE -ne 0 -or -not $composeWslPath) {
     throw "Unable to resolve the project Compose file in WSL."
 }
 
-& wsl.exe -- docker compose --project-name pi-rag-dev --file $composeWslPath @args
+& wsl.exe -- docker compose --project-name uveriq-dev --file $composeWslPath @args
 exit $LASTEXITCODE

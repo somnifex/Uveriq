@@ -3,8 +3,8 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from pi_rag.opensearch_bm25 import OpenSearchBM25Backend
-from pi_rag.retrieval import (
+from uveriq.opensearch_bm25 import OpenSearchBM25Backend
+from uveriq.retrieval import (
     BM25SearchService,
     IndexDocument,
     IndexGeneration,
@@ -154,20 +154,20 @@ class IndexStatusTransport:
 def test_opensearch_index_readiness_requires_a_present_reachable_index() -> None:
     assert OpenSearchBM25Backend(
         "http://opensearch:9200", IndexStatusTransport(200)
-    ).index_exists("pi-rag-chunks-v1") is True
+    ).index_exists("uveriq-chunks-v1") is True
     assert OpenSearchBM25Backend(
         "http://opensearch:9200", IndexStatusTransport(404)
-    ).index_exists("pi-rag-chunks-v1") is False
+    ).index_exists("uveriq-chunks-v1") is False
     with pytest.raises(RuntimeError, match="status 503"):
         OpenSearchBM25Backend(
             "http://opensearch:9200", IndexStatusTransport(503)
-        ).index_exists("pi-rag-chunks-v1")
+        ).index_exists("uveriq-chunks-v1")
 
 
 def test_opensearch_uses_strict_mapping_and_deterministic_bulk_identity() -> None:
     transport = RecordingTransport()
     backend = OpenSearchBM25Backend("http://opensearch:9200", transport)
-    backend.ensure_index("pi-rag-chunks-v1")
+    backend.ensure_index("uveriq-chunks-v1")
     generation_id, chunk_id = uuid4(), uuid4()
     document = IndexDocument(
         generation_id,
@@ -184,7 +184,7 @@ def test_opensearch_uses_strict_mapping_and_deterministic_bulk_identity() -> Non
         "Retain evidence",
         2,
     )
-    backend.upsert("pi-rag-chunks-v1", (document,))
+    backend.upsert("uveriq-chunks-v1", (document,))
 
     mapping = json.loads(transport.calls[1][2])
     assert mapping["mappings"]["dynamic"] == "strict"
@@ -197,7 +197,7 @@ def test_opensearch_search_filters_to_published_generation_ids() -> None:
     backend = OpenSearchBM25Backend("http://opensearch:9200", transport)
 
     backend.search(
-        "pi-rag-chunks-v1",
+        "uveriq-chunks-v1",
         tenant_id=TENANT_ID,
         knowledge_base_id=KNOWLEDGE_BASE_ID,
         generation_ids=(GENERATION_ONE_ID, GENERATION_TWO_ID),

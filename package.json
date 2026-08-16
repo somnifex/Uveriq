@@ -1,5 +1,5 @@
 {
-  "name": "pi-agentic-hybrid-rag-platform",
+  "name": "uveriq",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@10.15.1",
@@ -7,8 +7,8 @@
     "node": ">=24.0.0 <25"
   },
   "scripts": {
-    "build": "corepack pnpm --filter @pi-rag/control-plane build && corepack pnpm --filter @pi-rag/web build",
-    "health": "corepack pnpm --filter @pi-rag/control-plane health",
+    "build": "corepack pnpm --filter @uveriq/control-plane build && corepack pnpm --filter @uveriq/web build",
+    "health": "corepack pnpm --filter @uveriq/control-plane health",
     "lint": "eslint . && node scripts/check-workspace-boundaries.mjs",
     "test": "tsx --test packages/contracts/test/contracts.test.ts apps/control-plane/test/app.test.ts apps/control-plane/test/config.test.ts apps/control-plane/test/evaluation.test.ts apps/control-plane/test/knowledge-vfs.test.ts apps/control-plane/test/logging.test.ts apps/control-plane/test/audit.test.ts apps/control-plane/test/rate-limit.test.ts apps/control-plane/test/pi-runtime.test.ts tests/node/workspace-boundaries.test.mjs",
     "test:knowledge-api:integration": "tsx apps/control-plane/src/knowledge-api-integration-check.ts",

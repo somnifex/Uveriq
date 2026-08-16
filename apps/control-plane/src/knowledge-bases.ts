@@ -1,7 +1,7 @@
 import type {
   CreateKnowledgeBaseRequest,
   KnowledgeBaseItem,
-} from "@pi-rag/contracts";
+} from "@uveriq/contracts";
 
 export interface KnowledgeBaseRepository {
   list(tenantId: string): Promise<readonly KnowledgeBaseItem[]>;

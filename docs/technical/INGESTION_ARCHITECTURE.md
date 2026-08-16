@@ -26,7 +26,7 @@ upload
 - 在可用时保留溯源（页、张、表、节路径、偏移、包围盒、解析器版本）。
 - 重新分块作用于规范数据，从不重新解析源。
 
-已实现的解析器（`src/pi_rag/ingestion/canonicalization.py`、`src/pi_rag/ingestion/docling_parser.py`）：
+已实现的解析器（`src/uveriq/ingestion/canonicalization.py`、`src/uveriq/ingestion/docling_parser.py`）：
 
 - `PlainTextParser` —— `text/plain`。
 - `MarkdownParser` —— `text/markdown`。
@@ -36,7 +36,7 @@ upload
 
 一个 `IngestionProfile` 选择解析选项、分块策略和大小/重叠预算。`ProfileService` 持久化画像；交付通过 `ProfileRouter` 解析画像（默认：`default-structure`，结构感知，320 token 上限）。
 
-已实现的分块策略（`src/pi_rag/chunking.py`）：
+已实现的分块策略（`src/uveriq/chunking.py`）：
 
 - `StructureAwareChunker`（交付默认值）。
 - `FixedTokenChunker`。
@@ -46,7 +46,7 @@ upload
 
 ## 交付编排
 
-`DeliveryCoordinator`（`src/pi_rag/delivery.py`）同步运行整个管道：
+`DeliveryCoordinator`（`src/uveriq/delivery.py`）同步运行整个管道：
 
 1. `ensure_job` → `claim_job`（租约，尝试上限 3）。
 2. `canonicalize` → 规范文档。

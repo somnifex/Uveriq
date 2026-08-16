@@ -1,6 +1,6 @@
 # 故障排除
 
-常见失败模式及其修复。所有命令都限定在仓库和 `pi-rag-dev` Compose 边界内。
+常见失败模式及其修复。所有命令都限定在仓库和 `uveriq-dev` Compose 边界内。
 
 ## 健康检查未就绪
 
@@ -35,7 +35,7 @@ Get-NetTCPConnection -LocalPort 3001 -State Listen
 2. 确认 Docker 使用 WSL 2。
 3. 确认没有其他东西绑定到服务端口。
 
-不要运行 `docker system prune` 或触碰 `pi-rag-dev` 之外的资源。
+不要运行 `docker system prune` 或触碰 `uveriq-dev` 之外的资源。
 
 ## 启动时的配置错误
 
@@ -88,4 +88,4 @@ curl -s http://127.0.0.1:3001/v1/jobs/<jobId> -H "authorization: Bearer <key>"
 uv run pytest
 ```
 
-如果集成套件失败，确保存储已启动且迁移已应用，然后重新运行特定套件（`scripts/test-<name>.ps1`）。集成套件在每次运行后清理 `pi-rag-dev` 资源。
+如果集成套件失败，确保存储已启动且迁移已应用，然后重新运行特定套件（`scripts/test-<name>.ps1`）。集成套件在每次运行后清理 `uveriq-dev` 资源。

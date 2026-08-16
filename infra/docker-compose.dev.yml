@@ -1,12 +1,12 @@
-name: pi-rag-dev
+name: uveriq-dev
 
 services:
   postgres:
     image: apache/age:release_PG18_1.7.0
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-pi_rag}
-      POSTGRES_USER: ${POSTGRES_USER:-pi_rag}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pi_rag_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-uveriq}
+      POSTGRES_USER: ${POSTGRES_USER:-uveriq}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-uveriq_dev_only}
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
     tmpfs:
@@ -46,7 +46,7 @@ services:
     image: chrislusf/seaweedfs:4.29
     command: ["mini", "-dir=/data"]
     environment:
-      S3_BUCKET: ${OBJECT_STORAGE_BUCKET:-pi-rag-documents}
+      S3_BUCKET: ${OBJECT_STORAGE_BUCKET:-uveriq-documents}
     ports:
       - "127.0.0.1:${OBJECT_STORAGE_PORT:-18333}:8333"
     tmpfs:
@@ -67,10 +67,10 @@ services:
       context: ..
       dockerfile: infra/Dockerfile.migrations
     environment:
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pi_rag}:${POSTGRES_PASSWORD:-pi_rag_dev_only}@postgres:5432/${POSTGRES_DB:-pi_rag}
-      PI_RAG_MIGRATION_SCOPE: integration
-      PI_RAG_INTEGRATION_DB_HOST: postgres
-      PI_RAG_INTEGRATION_DB_NAME: ${POSTGRES_DB:-pi_rag}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-uveriq}:${POSTGRES_PASSWORD:-uveriq_dev_only}@postgres:5432/${POSTGRES_DB:-uveriq}
+      UVERIQ_MIGRATION_SCOPE: integration
+      UVERIQ_INTEGRATION_DB_HOST: postgres
+      UVERIQ_INTEGRATION_DB_NAME: ${POSTGRES_DB:-uveriq}
     depends_on:
       postgres:
         condition: service_healthy
@@ -82,12 +82,12 @@ services:
       context: ..
       dockerfile: infra/Dockerfile.migrations
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-pi_rag}:${POSTGRES_PASSWORD:-pi_rag_dev_only}@postgres:5432/${POSTGRES_DB:-pi_rag}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-uveriq}:${POSTGRES_PASSWORD:-uveriq_dev_only}@postgres:5432/${POSTGRES_DB:-uveriq}
       PYTHONPATH: /workspace/src
       OBJECT_STORAGE_ENDPOINT: http://object-storage:8333
-      OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:-pi_rag_dev}
-      OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:-pi_rag_dev_only}
-      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-pi-rag-documents}
+      OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:-uveriq_dev}
+      OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:-uveriq_dev_only}
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-uveriq-documents}
     depends_on:
       postgres:
         condition: service_healthy
@@ -104,14 +104,14 @@ services:
     env_file:
       - ../.env
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-pi_rag}:${POSTGRES_PASSWORD:-pi_rag_dev_only}@postgres:5432/${POSTGRES_DB:-pi_rag}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-uveriq}:${POSTGRES_PASSWORD:-uveriq_dev_only}@postgres:5432/${POSTGRES_DB:-uveriq}
       PYTHONPATH: /workspace/src
       OPENSEARCH_URL: http://opensearch:9200
       OBJECT_STORAGE_ENDPOINT: http://object-storage:8333
-      OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:-pi_rag_dev}
-      OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:-pi_rag_dev_only}
-      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-pi-rag-documents}
-      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-pi_rag_internal_dev_only}
+      OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:-uveriq_dev}
+      OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:-uveriq_dev_only}
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-uveriq-documents}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-uveriq_internal_dev_only}
     ports:
       - "127.0.0.1:${INTERNAL_DELIVERY_PORT:-18080}:8080"
     depends_on:
@@ -122,7 +122,7 @@ services:
       object-storage:
         condition: service_healthy
     entrypoint: ["uv", "run", "--no-sync", "uvicorn"]
-    command: ["pi_rag.delivery_api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8080"]
+    command: ["uveriq.delivery_api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8080"]
     mem_limit: 1g
     cpus: 1.0
     restart: "no"

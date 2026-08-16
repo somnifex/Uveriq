@@ -3,7 +3,7 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from pi_rag.ingestion import (
+from uveriq.ingestion import (
     KnowledgeBaseAccessError,
     RetainSourceCommand,
     RetainedSource,

@@ -1,7 +1,7 @@
 import tempfile
 from pathlib import Path
 
-from pi_rag.supply_chain import (
+from uveriq.supply_chain import (
     DependencyLicense,
     classify,
     evaluate,
@@ -63,7 +63,7 @@ def test_write_sbom_emits_stable_spdx_record() -> None:
         DependencyLicense("fastapi", "0.141", "MIT", "pypi"),
         DependencyLicense("psycopg", "3.2", "LGPL-3.0-only", "pypi"),
     )
-    directory = Path(tempfile.gettempdir()) / "pi-rag-supply-chain-test"
+    directory = Path(tempfile.gettempdir()) / "uveriq-supply-chain-test"
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "sbom.json"
     try:

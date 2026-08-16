@@ -7,7 +7,7 @@ if ($LASTEXITCODE -ne 0 -or -not $composeWslPath) {
 }
 
 function Invoke-Compose {
-    & wsl.exe -- docker compose --project-name pi-rag-dev --file $composeWslPath --profile tools @args
+    & wsl.exe -- docker compose --project-name uveriq-dev --file $composeWslPath --profile tools @args
     if ($LASTEXITCODE -ne 0) {
         throw "Docker Compose command failed."
     }
@@ -45,10 +45,10 @@ try {
         throw "Internal document delivery service did not become ready."
     }
 
-    $env:DATABASE_URL = "postgresql://pi_rag:pi_rag_dev_only@127.0.0.1:55432/pi_rag"
+    $env:DATABASE_URL = "postgresql://uveriq:uveriq_dev_only@127.0.0.1:55432/uveriq"
     $env:OPENSEARCH_URL = "http://127.0.0.1:19200"
     $env:INTERNAL_DELIVERY_URL = "http://127.0.0.1:18080"
-    $env:INTERNAL_SERVICE_TOKEN = "pi_rag_internal_dev_only"
+    $env:INTERNAL_SERVICE_TOKEN = "uveriq_internal_dev_only"
     & (Join-Path $PSScriptRoot "pnpm.ps1") test:document-delivery:integration
     if ($LASTEXITCODE -ne 0) {
         throw "Document delivery integration check failed."
@@ -66,8 +66,8 @@ finally {
     Invoke-Compose down --remove-orphans
 }
 
-$containers = (& wsl.exe -- docker ps -a --filter "label=com.docker.compose.project=pi-rag-dev" --format "{{.ID}}")
-$volumes = (& wsl.exe -- docker volume ls --filter "label=com.docker.compose.project=pi-rag-dev" --format "{{.Name}}")
+$containers = (& wsl.exe -- docker ps -a --filter "label=com.docker.compose.project=uveriq-dev" --format "{{.ID}}")
+$volumes = (& wsl.exe -- docker volume ls --filter "label=com.docker.compose.project=uveriq-dev" --format "{{.Name}}")
 if ($containers -or $volumes) {
     throw "Project Docker resources remain after the document delivery integration check."
 }

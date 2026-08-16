@@ -1,9 +1,9 @@
 from types import SimpleNamespace
 from uuid import UUID
 
-from pi_rag.delivery_api import AssembleCandidateRequest, create_app, _document_candidate
-from pi_rag.domain import SearchResponse, SearchMeta, SearchRoute
-from pi_rag.retrieval import DocumentCandidate
+from uveriq.delivery_api import AssembleCandidateRequest, create_app, _document_candidate
+from uveriq.domain import SearchResponse, SearchMeta, SearchRoute
+from uveriq.retrieval import DocumentCandidate
 
 TENANT_ID = UUID("10000000-0000-4000-8000-000000000001")
 KB_ID = UUID("20000000-0000-4000-8000-000000000001")

@@ -2,7 +2,7 @@ from uuid import UUID
 
 import pytest
 
-from pi_rag.chunking import (
+from uveriq.chunking import (
     CanonicalNodeInput,
     FixedTokenChunker,
     InvalidChunkingConfigurationError,
@@ -10,7 +10,7 @@ from pi_rag.chunking import (
     ProjectionIntegrityError,
     configuration_sha256,
 )
-from pi_rag.domain import ChunkingStrategy
+from uveriq.domain import ChunkingStrategy
 
 CANONICAL_ID = UUID("00000000-0000-0000-0000-000000000601")
 PROFILE_ID = UUID("00000000-0000-0000-0000-000000000602")

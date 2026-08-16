@@ -26,7 +26,7 @@ Copy-Item .env.example .env
 ```powershell
 scripts/infra.ps1 up -d --wait
 scripts/infra.ps1 --profile tools run --rm migrate upgrade head
-$env:INTERNAL_SERVICE_TOKEN = "pi_rag_internal_dev_only"
+$env:INTERNAL_SERVICE_TOKEN = "uveriq_internal_dev_only"
 scripts/infra.ps1 --profile tools up -d delivery-api
 ```
 
@@ -38,8 +38,8 @@ scripts/infra.ps1 --profile tools up -d delivery-api
 
 ```powershell
 $env:INTERNAL_DELIVERY_URL = "http://127.0.0.1:18080"
-$env:INTERNAL_SERVICE_TOKEN = "pi_rag_internal_dev_only"
-scripts/pnpm.ps1 --filter @pi-rag/control-plane dev
+$env:INTERNAL_SERVICE_TOKEN = "uveriq_internal_dev_only"
+scripts/pnpm.ps1 --filter @uveriq/control-plane dev
 ```
 
 ## 5. 启动浏览器工作台
@@ -47,7 +47,7 @@ scripts/pnpm.ps1 --filter @pi-rag/control-plane dev
 在第三个 shell 中：
 
 ```powershell
-scripts/pnpm.ps1 --filter @pi-rag/web dev
+scripts/pnpm.ps1 --filter @uveriq/web dev
 ```
 
 打开 `http://127.0.0.1:3000`。浏览器要求输入工作台访问密钥（`CONTROL_PLANE_API_TOKEN`）；它只在当前浏览器会话中保留。
